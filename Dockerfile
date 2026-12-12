@@ -1,5 +1,5 @@
 # BibleStem — Next.js (standalone) production image
-FROM node:20-alpine AS base
+FROM node:24-alpine AS base
 WORKDIR /app
 
 FROM base AS deps

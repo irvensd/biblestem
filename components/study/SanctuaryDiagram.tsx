@@ -26,7 +26,7 @@ function clampHighlightSet(indices: readonly number[] | undefined, len: number):
 
 const ZONE_TONES = [
   'border-amber-200/70 bg-amber-50/30',
-  'border-blue-200/70 bg-blue-50/30',
+  'border-pine-200/70 bg-pine-50/30',
   'border-indigo-300/70 bg-indigo-50/40',
 ] as const
 
@@ -67,7 +67,7 @@ export function SanctuaryDiagram({
               key={area.name}
               className={`rounded-xl border px-4 py-4 shadow-sm transition-[box-shadow,border-color] ${tone} ${
                 emphasized
-                  ? 'ring-2 ring-blue-600/20 ring-offset-2 ring-offset-stone-50'
+                  ? 'ring-2 ring-pine-600/20 ring-offset-2 ring-offset-stone-50'
                   : 'ring-1 ring-zinc-950/[0.03]'
               }`}
             >

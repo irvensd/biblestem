@@ -5,9 +5,9 @@ import { getServerAuthUser } from '@/lib/supabase/server'
 
 export const metadata: Metadata = {
   title: 'BibleStem',
-  description: 'Deep Bible study made simple. A free account is required to read lessons. There is no paid tier.',
+  description: 'Explore Scripture through interactive maps, timelines, manuscript comparisons and guided Bible studies.',
   alternates: { canonical: '/' },
-  openGraph: { url: '/', images: [{ url: '/logo.png', alt: 'BibleStem' }] },
+  openGraph: { url: '/', images: [{ url: '/explore/jerusalem.webp', alt: 'BibleStem' }] },
 }
 
 export default async function HomePage() {

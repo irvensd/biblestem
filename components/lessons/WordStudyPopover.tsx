@@ -32,7 +32,7 @@ export function WordStudyPopover({ surface, study }: WordStudyPopoverProps) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
-        className={`rounded-sm bg-blue-100/90 px-1 font-semibold text-blue-950 underline decoration-blue-600/80 decoration-2 underline-offset-[3px] ring-1 ring-blue-200/70 transition-colors hover:bg-blue-200/80 ${READER_FOCUS_RING}`}
+        className={`rounded-sm bg-pine-100/90 px-1 font-semibold text-pine-950 underline decoration-pine-600/80 decoration-2 underline-offset-[3px] ring-1 ring-pine-200/70 transition-colors hover:bg-pine-200/80 ${READER_FOCUS_RING}`}
       >
         {surface}
       </button>

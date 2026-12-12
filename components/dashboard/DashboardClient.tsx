@@ -1,5 +1,6 @@
 'use client'
 
+import { Feature } from '@/components/explore/CollectionGrid'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo } from 'react'
 import { useDemoAuth } from '@/components/auth/DemoAuthProvider'
@@ -47,11 +48,11 @@ export function DashboardClient({ catalog }: DashboardClientProps) {
 
   if (!isReady) {
     return (
-      <div className="min-h-[60vh] border-b border-zinc-200/80 bg-stone-50">
+      <div className="min-h-[60vh] border-b border-zinc-200/80 bg-[#fcfbf7]">
         <div className="container-shell py-16">
-          <div className="h-8 w-48 animate-pulse rounded-lg bg-zinc-200/80" />
-          <div className="mt-6 h-12 max-w-md animate-pulse rounded-lg bg-zinc-200/80" />
-          <div className="mt-10 h-40 animate-pulse rounded-xl bg-zinc-200/60" />
+          <div className="h-8 w-48 animate-pulse rounded-lg bg-pine-100/80" />
+          <div className="mt-6 h-12 max-w-md animate-pulse rounded-lg bg-pine-100/80" />
+          <div className="mt-10 h-40 animate-pulse rounded-xl bg-pine-100/60" />
         </div>
       </div>
     )
@@ -59,7 +60,7 @@ export function DashboardClient({ catalog }: DashboardClientProps) {
 
   if (!user) {
     return (
-      <div className="min-h-[40vh] border-b border-zinc-200/80 bg-stone-50">
+      <div className="min-h-[40vh] border-b border-zinc-200/80 bg-[#fcfbf7]">
         <div className="container-shell py-16">
           <p className="text-sm text-zinc-600">Redirecting…</p>
         </div>
@@ -69,11 +70,11 @@ export function DashboardClient({ catalog }: DashboardClientProps) {
 
   if (!progressReady) {
     return (
-      <div className="min-h-[60vh] border-b border-zinc-200/80 bg-stone-50">
+      <div className="min-h-[60vh] border-b border-zinc-200/80 bg-[#fcfbf7]">
         <div className="container-shell py-16">
-          <div className="h-8 w-48 animate-pulse rounded-lg bg-zinc-200/80" />
-          <div className="mt-6 h-12 max-w-md animate-pulse rounded-lg bg-zinc-200/80" />
-          <div className="mt-10 h-40 animate-pulse rounded-xl bg-zinc-200/60" />
+          <div className="h-8 w-48 animate-pulse rounded-lg bg-pine-100/80" />
+          <div className="mt-6 h-12 max-w-md animate-pulse rounded-lg bg-pine-100/80" />
+          <div className="mt-10 h-40 animate-pulse rounded-xl bg-pine-100/60" />
         </div>
       </div>
     )
@@ -82,48 +83,76 @@ export function DashboardClient({ catalog }: DashboardClientProps) {
   const name = dashboardDisplayName(user.email, user.firstName)
   const resumeHref =
     bundle.activeStudy?.continueHref ??
-    (hasMeaningfulProgress(progress) ? '/study-library' : '/study-library/god-is-love/lesson/the-logic-of-love?step=0')
+    (hasMeaningfulProgress(progress)
+      ? '/study-library'
+      : '/study-library/god-is-love/lesson/the-logic-of-love?step=0')
 
-  const showExploreNoSuggestions =
-    exploreStudies.length === 0 && hasMeaningfulProgress(progress)
+  const showExploreNoSuggestions = exploreStudies.length === 0 && hasMeaningfulProgress(progress)
 
   return (
-    <>
-      <section className="border-b border-zinc-200/80 bg-stone-50 pb-6 pt-14 md:pb-8 md:pt-16">
-        <div className="container-shell">
-          <DashboardHeader userName={name} />
-          <div className="mt-6 max-w-4xl">
-            <DashboardStatsRow progress={bundle.progress} />
+    <div className="academy bs-dashboard">
+      <DashboardHeader
+        userName={name}
+        resumeHref={resumeHref}
+        resumeLabel={
+          bundle.allLessonsComplete
+            ? 'Review studies'
+            : hasMeaningfulProgress(progress)
+              ? 'Continue studying'
+              : 'Start Foundations'
+        }
+      />
+      <div className="bs-wrap">
+        <DashboardStatsRow progress={bundle.progress} />
+        {shouldShowCatalogFallbackNotice(catalog) ? (
+          <div className="mt-3 max-w-xl">
+            <CatalogSourceNotice source={catalog.source} />
           </div>
-          {shouldShowCatalogFallbackNotice(catalog) ? (
-            <div className="mt-3 max-w-xl">
-              <CatalogSourceNotice source={catalog.source} />
-            </div>
-          ) : null}
-        </div>
-      </section>
-
-      <div className="pb-14 pt-6 md:pb-16 md:pt-8">
-        <div className="container-shell">
-          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] lg:gap-8 xl:gap-10">
-            <div className="flex min-w-0 flex-col gap-6">
-              <TodaysStudyCard active={bundle.activeStudy} allLessonsComplete={bundle.allLessonsComplete} />
-              <div className="lg:hidden">
-                <FoundationsProgressCard progress={bundle.foundationsProgress} />
-              </div>
-              <ExploreNext studies={exploreStudies} showNoSuggestionsEmpty={showExploreNoSuggestions} />
-              <div className="lg:hidden">
-                <QuickActions resumeHref={resumeHref} />
-              </div>
-            </div>
-
-            <aside className="hidden flex-col gap-5 lg:sticky lg:top-24 lg:flex">
+        ) : null}
+      </div>
+      <div className="bs-wrap pb-14 md:pb-16">
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] lg:gap-8 xl:gap-10">
+          <div className="flex min-w-0 flex-col gap-6">
+            <TodaysStudyCard
+              active={bundle.activeStudy}
+              allLessonsComplete={bundle.allLessonsComplete}
+            />
+            <div className="lg:hidden">
               <FoundationsProgressCard progress={bundle.foundationsProgress} />
+            </div>
+            <div className="bs-feature-grid">
+              <Feature
+                art="history"
+                label="Guided investigation"
+                title="How did Isaiah reach us?"
+                text="Compare two readings and test your conclusion."
+                href="/explore/investigations"
+                action="Investigate"
+              />
+              <Feature
+                art="investigations"
+                label="Apologetics Arena"
+                title="Practice a response"
+                text="Consider an objection and weigh the evidence."
+                href="/arena"
+                action="Enter Arena"
+              />
+            </div>
+            <ExploreNext
+              studies={exploreStudies}
+              showNoSuggestionsEmpty={showExploreNoSuggestions}
+            />
+            <div className="lg:hidden">
               <QuickActions resumeHref={resumeHref} />
-            </aside>
+            </div>
           </div>
+
+          <aside className="hidden flex-col gap-5 lg:sticky lg:top-24 lg:flex">
+            <FoundationsProgressCard progress={bundle.foundationsProgress} />
+            <QuickActions resumeHref={resumeHref} />
+          </aside>
         </div>
       </div>
-    </>
+    </div>
   )
 }

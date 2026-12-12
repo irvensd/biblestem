@@ -44,7 +44,7 @@ export function FoundationsProgressCard({ progress }: FoundationsProgressCardPro
             </div>
             <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-zinc-100">
               <div
-                className="h-full rounded-full bg-blue-800/85 transition-[width] duration-300"
+                className="h-full rounded-full bg-[#236553] transition-[width] duration-300"
                 style={{ width: `${Math.min(100, Math.max(0, progressPercent))}%` }}
               />
             </div>

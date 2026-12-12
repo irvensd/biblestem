@@ -13,7 +13,7 @@ export function NotesPreview({ notes }: NotesPreviewProps) {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">Notes & highlights</p>
           <h2 className="mt-2 text-lg font-semibold tracking-tight text-zinc-900 md:text-xl">Recent</h2>
         </div>
-        <Link href="/study-library" className="text-sm font-medium text-blue-800 hover:text-blue-900">
+        <Link href="/study-library" className="text-sm font-medium text-pine-800 hover:text-pine-900">
           Browse library
         </Link>
       </div>
@@ -38,7 +38,7 @@ export function NotesPreview({ notes }: NotesPreviewProps) {
                 <span className="text-xs text-zinc-400">{note.updatedLabel}</span>
               </div>
               <div className="mt-4">
-                <Link href={note.openHref} className="text-sm font-medium text-blue-800 hover:text-blue-900">
+                <Link href={note.openHref} className="text-sm font-medium text-pine-800 hover:text-pine-900">
                   Open note
                 </Link>
               </div>

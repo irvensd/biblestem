@@ -38,7 +38,7 @@ export async function createSupabaseServerClient() {
 export async function getServerAuthUser() {
   if (!isSupabaseConfigured()) return null
   const supabase = await createSupabaseServerClient()
-  const { data, error } = await supabase.auth.getSession()
-  if (error || !data.session?.user) return null
-  return data.session.user
+  const { data, error } = await supabase.auth.getUser()
+  if (error || !data.user) return null
+  return data.user
 }

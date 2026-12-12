@@ -13,7 +13,7 @@ export function CurrentPathCard({ current }: CurrentPathCardProps) {
         <p className="mt-3 text-sm leading-relaxed text-zinc-600">
           When you start a study, the path you are in will show here.
         </p>
-        <Link className="mt-4 inline-block text-sm font-medium text-blue-800 hover:text-blue-900" href="/paths">
+        <Link className="mt-4 inline-block text-sm font-medium text-pine-800 hover:text-pine-900" href="/paths">
           Explore learning paths
         </Link>
       </section>
@@ -30,7 +30,7 @@ export function CurrentPathCard({ current }: CurrentPathCardProps) {
       <p className="mt-1 text-xs text-zinc-500">{countLabel}</p>
       <p className="mt-2 text-sm font-medium text-zinc-800">{current.currentStudyTitle}</p>
       <p className="mt-1 text-sm text-zinc-600">{current.studyProgressLine}</p>
-      <Link className="mt-5 inline-block text-sm font-medium text-blue-800 hover:text-blue-900" href={current.viewPathHref}>
+      <Link className="mt-5 inline-block text-sm font-medium text-pine-800 hover:text-pine-900" href={current.viewPathHref}>
         View path
       </Link>
     </section>

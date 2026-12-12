@@ -29,7 +29,7 @@ export function LessonListItem({ studySlug, lesson, index }: LessonListItemProps
         </div>
         <div className="flex shrink-0 items-center gap-4 text-sm text-zinc-500">
           <span>{formatLessonDuration(lesson.durationMinutes)}</span>
-          <span className="flex items-center gap-1 font-medium text-blue-800 group-hover:text-blue-900">
+          <span className="flex items-center gap-1 font-medium text-pine-800 group-hover:text-pine-900">
             Open
             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
               <path d="M5 12h14M13 6l6 6-6 6" />

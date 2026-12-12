@@ -65,7 +65,7 @@ export function TeachingPointsBlock({ points, teachingInsights }: TeachingPoints
         return (
           <li key={`tp-${i}`} className="flex gap-2.5">
             <span
-              className="mt-[0.5rem] h-1 w-1 shrink-0 rounded-full bg-blue-800/40"
+              className="mt-[0.5rem] h-1 w-1 shrink-0 rounded-full bg-pine-800/40"
               aria-hidden
             />
             <div className="min-w-0 flex-1 max-w-[58ch]">

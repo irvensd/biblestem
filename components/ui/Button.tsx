@@ -15,9 +15,9 @@ interface ButtonProps {
 }
 
 const styles: Record<Variant, string> = {
-  primary: 'bg-blue-800 text-white hover:bg-blue-900',
-  secondary: 'border border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100',
-  ghost: 'text-zinc-700 hover:text-zinc-900',
+  primary: 'bg-pine-800 text-white hover:bg-pine-900',
+  secondary: 'border border-pine-200 bg-white text-pine-800 hover:bg-pine-50',
+  ghost: 'text-pine-900 hover:bg-pine-50',
 }
 
 export function Button({
@@ -29,7 +29,7 @@ export function Button({
   disabled = false,
   onClick,
 }: ButtonProps) {
-  const classes = `inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-medium transition-colors ${styles[variant]} ${disabled ? 'pointer-events-none opacity-60' : ''} ${className}`
+  const classes = `inline-flex items-center justify-center rounded-[9px] px-5 py-3 text-sm font-semibold transition-colors ${styles[variant]} ${disabled ? 'pointer-events-none opacity-60' : ''} ${className}`
 
   if (href) {
     if (href.startsWith('mailto:') || href.startsWith('tel:')) {

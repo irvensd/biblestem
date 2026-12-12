@@ -10,6 +10,7 @@ interface LessonLayoutProps {
   totalSteps?: number
   /** Deeper Studies use “Part” in progress aria labels. */
   deeperWorkflow?: boolean
+  heading?: ReactNode
   children: ReactNode
   /** Sticky desktop rail (large screens only). */
   sideRail?: ReactNode
@@ -22,20 +23,25 @@ export function LessonLayout({
   stepIndex,
   totalSteps,
   deeperWorkflow = false,
+  heading,
   children,
   sideRail,
   mobileLessonMap,
 }: LessonLayoutProps) {
   const showDots =
-    typeof stepIndex === 'number' && typeof totalSteps === 'number' && totalSteps > 0 && totalSteps <= 24
+    typeof stepIndex === 'number' &&
+    typeof totalSteps === 'number' &&
+    totalSteps > 0 &&
+    totalSteps <= 24
 
   return (
-    <div className="min-h-[100dvh] bg-[#fbfbfa]" data-renderer="global-lesson-reader">
-      <div className="sticky top-0 z-40 border-b border-zinc-200/80 bg-[#fbfbfa]/95 backdrop-blur-sm">
+    <div className="study-reader" data-renderer="global-lesson-reader">
+      {heading}
+      <div className="study-tracker">
         <ProgressBar value={progress} />
         {showDots ? (
           <div
-            className="flex justify-center gap-1.5 px-4 pb-3.5 pt-2"
+            className="hidden justify-center gap-2 py-2 lg:flex"
             role="status"
             aria-label={
               typeof stepIndex === 'number' && typeof totalSteps === 'number'
@@ -46,8 +52,8 @@ export function LessonLayout({
             {Array.from({ length: totalSteps }, (_, i) => (
               <span
                 key={i}
-                className={`h-[3px] w-[3px] rounded-full transition-colors ${
-                  i <= stepIndex ? 'bg-blue-800/75' : 'bg-zinc-300/80'
+                className={`h-1 w-1 rounded-full transition-colors ${
+                  i <= stepIndex ? 'bg-pine-800/75' : 'bg-zinc-300/80'
                 }`}
               />
             ))}
@@ -56,24 +62,9 @@ export function LessonLayout({
         {mobileLessonMap ? <div className="lg:hidden">{mobileLessonMap}</div> : null}
       </div>
 
-      {/* Unified reader shell: main + sidebar grouped, centered */}
-      <div className="mx-auto w-full max-w-[1180px] px-6 lg:px-8">
-        {sideRail ? (
-          <div className="grid pb-10 pt-6 lg:grid-cols-[minmax(0,700px)_260px] lg:gap-16 lg:pt-12 xl:grid-cols-[minmax(0,720px)_280px] xl:gap-20">
-            <div className="min-w-0 w-full max-w-[720px] leading-relaxed text-zinc-800">
-              {children}
-            </div>
-            <aside className="hidden min-w-0 w-full max-w-[280px] justify-self-end lg:block">
-              <div className="sticky top-24 max-h-[calc(100dvh-6rem)] overflow-y-auto overflow-x-hidden pb-10 pt-6 lg:pt-12">
-                {sideRail}
-              </div>
-            </aside>
-          </div>
-        ) : (
-          <div className="pb-10 pt-6 lg:pt-12">
-            <div className="mx-auto w-full max-w-[720px] leading-relaxed text-zinc-800">{children}</div>
-          </div>
-        )}
+      <div className={'bs-wrap study-reading-grid' + (sideRail ? ' with-rail' : '')}>
+        <div className="study-page">{children}</div>
+        {sideRail && <aside className="study-rail">{sideRail}</aside>}
       </div>
     </div>
   )

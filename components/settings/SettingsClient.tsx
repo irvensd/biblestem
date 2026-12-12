@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from 'react'
 import { useDemoAuth } from '@/components/auth/DemoAuthProvider'
+import { PageIntro } from '@/components/site/PageIntro'
 import { ContactEmailLink } from '@/components/site/ContactEmailLink'
 import { SupportFormSkeleton } from '@/components/support/SupportFormSkeleton'
 import { SupportRequestForm } from '@/components/support/SupportRequestForm'
@@ -74,24 +75,7 @@ export function SettingsClient() {
   }
 
   return (
-    <Shell>
-      <header className="mb-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">Account</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-zinc-900 md:text-4xl">Settings</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600">
-          Update how we greet you, change your email, download or delete your data, or send a support report.
-        </p>
-        <p className="mt-3">
-          <button
-            type="button"
-            onClick={() => openSupportSection('login-issue')}
-            className={REPORT_ISSUE_LINK_CLASSNAME}
-          >
-            Report account issue
-          </button>
-        </p>
-      </header>
-
+    <Shell onReport={() => openSupportSection('login-issue')}>
       <SettingsSectionNav onOpenSupport={() => openSupportSection()} />
 
       <div className="grid gap-5 sm:gap-6">
@@ -129,9 +113,21 @@ export function SettingsClient() {
   )
 }
 
-function Shell({ children }: { children: ReactNode }) {
+function Shell({ children, onReport }: { children: ReactNode; onReport?: () => void }) {
   return (
-    <div className="min-h-[55vh] border-b border-zinc-200/80 bg-stone-50">
+    <div className="academy bs-info">
+      <PageIntro
+        art="connections"
+        eyebrow="Your account"
+        title="Settings"
+        description="Manage your profile, sign-in details, and study data."
+      >
+        {onReport && (
+          <button type="button" onClick={onReport} className={`mt-3 ${REPORT_ISSUE_LINK_CLASSNAME}`}>
+            Report account issue
+          </button>
+        )}
+      </PageIntro>
       <div className="container-shell py-10 md:py-12">
         <div className="mx-auto max-w-3xl">{children}</div>
       </div>
@@ -142,18 +138,16 @@ function Shell({ children }: { children: ReactNode }) {
 function SettingsSkeleton() {
   return (
     <Shell>
-      <div className="h-8 w-40 animate-pulse rounded-lg bg-zinc-200/80" />
-      <div className="mt-4 h-4 w-72 max-w-full animate-pulse rounded bg-zinc-200/60" />
-      <div className="mt-6 flex gap-2">
+      <div className="flex flex-wrap gap-2">
         {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="h-8 w-20 shrink-0 animate-pulse rounded-full bg-zinc-200/60" />
+          <div key={i} className="h-8 w-20 shrink-0 animate-pulse rounded-full bg-pine-100/60" />
         ))}
       </div>
       <div className="mt-6 grid gap-5">
-        <div className="h-40 animate-pulse rounded-xl bg-zinc-200/50" />
-        <div className="h-48 animate-pulse rounded-xl bg-zinc-200/45" />
-        <div className="h-40 animate-pulse rounded-xl bg-zinc-200/40" />
-        <div className="h-28 animate-pulse rounded-xl bg-zinc-200/35" />
+        <div className="h-40 animate-pulse rounded-xl bg-pine-100/50" />
+        <div className="h-48 animate-pulse rounded-xl bg-pine-100/45" />
+        <div className="h-40 animate-pulse rounded-xl bg-pine-100/40" />
+        <div className="h-28 animate-pulse rounded-xl bg-pine-100/35" />
       </div>
     </Shell>
   )
@@ -175,7 +169,7 @@ function scrollToSettingsSection(id: string) {
 function SettingsSectionNav({ onOpenSupport }: { onOpenSupport: () => void }) {
   return (
     <nav aria-label="Settings sections" className="mb-6">
-      <ul className="-mx-1 flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+      <ul className="flex flex-wrap gap-2">
         {SETTINGS_SECTIONS.map(({ id, label }) => (
           <li key={id} className="shrink-0">
             <a
@@ -185,7 +179,7 @@ function SettingsSectionNav({ onOpenSupport }: { onOpenSupport: () => void }) {
                 if (id === 'settings-support') onOpenSupport()
                 scrollToSettingsSection(id)
               }}
-              className="inline-flex rounded-full border border-zinc-200/90 bg-white px-3.5 py-1.5 text-sm font-medium text-zinc-700 shadow-sm ring-1 ring-zinc-950/[0.02] transition-colors hover:border-zinc-300 hover:text-zinc-900"
+              className="inline-flex rounded-full border border-pine-200 bg-pine-50 px-3.5 py-2 text-sm font-medium text-pine-800 transition-colors hover:border-pine-800 hover:bg-pine-800 hover:text-white"
             >
               {label}
             </a>
@@ -224,9 +218,9 @@ function Card({
 function SupportSectionSkeleton() {
   return (
     <section className="rounded-xl border border-zinc-200/90 bg-white p-5 shadow-sm ring-1 ring-zinc-950/[0.03] sm:p-6">
-      <div className="h-6 w-40 animate-pulse rounded bg-zinc-200/70" />
-      <div className="mt-3 h-4 w-full max-w-md animate-pulse rounded bg-zinc-200/50" />
-      <div className="mt-5 h-10 w-36 animate-pulse rounded-xl bg-zinc-200/60" />
+      <div className="h-6 w-40 animate-pulse rounded bg-pine-100/70" />
+      <div className="mt-3 h-4 w-full max-w-md animate-pulse rounded bg-pine-100/50" />
+      <div className="mt-5 h-10 w-36 animate-pulse rounded-xl bg-pine-100/60" />
     </section>
   )
 }
@@ -269,7 +263,7 @@ function SupportSection({ openNonce }: { openNonce: number }) {
           <p className="text-sm leading-relaxed text-zinc-600">
             {collapsedDescription} Your browser details are included to help reproduce issues. The same form is
             available without signing in at{' '}
-            <Link href="/support" className="font-medium text-blue-800 hover:text-blue-900">
+            <Link href="/support" className="font-medium text-pine-800 hover:text-pine-900">
               Report an issue
             </Link>
             .
@@ -298,7 +292,7 @@ function ContactSection() {
         <ContactEmailLink
           showAddress
           subject="BibleStem inquiry"
-          className="font-medium text-blue-800 underline decoration-blue-800/30 underline-offset-[3px] hover:text-blue-900"
+          className="font-medium text-pine-800 underline decoration-pine-800/30 underline-offset-[3px] hover:text-pine-900"
         />
         . We do not offer phone, chat, or social support.
       </p>
@@ -879,7 +873,7 @@ function AccountDataSection({
         })
         return
       }
-      clearLocalAccountData()
+      clearLocalAccountData(userId)
       setConfirmOpen(false)
       await onDeleted()
     } finally {
@@ -891,7 +885,7 @@ function AccountDataSection({
     <Card
       id="settings-data"
       title="Your data"
-      description="Download a copy of your account, progress, and notes, or delete the account."
+      description="Download your account data, progress, notes, and Arena history, or delete your account."
     >
       <ConfirmDialog
         open={confirmOpen}

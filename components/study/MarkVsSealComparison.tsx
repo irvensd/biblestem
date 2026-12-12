@@ -70,9 +70,9 @@ export function MarkVsSealComparison({
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-3">
         <div className="flex flex-col">
-          <div className="mb-3 rounded-lg border border-blue-200/80 bg-blue-50/40 px-3 py-2.5">
+          <div className="mb-3 rounded-lg border border-pine-200/80 bg-pine-50/40 px-3 py-2.5">
             <h4 className="text-sm font-semibold text-zinc-900">{sealColumnTitle}</h4>
-            <p className="mt-1 text-xs font-medium text-blue-900/75">{sealScriptureRef}</p>
+            <p className="mt-1 text-xs font-medium text-pine-900/75">{sealScriptureRef}</p>
           </div>
           <ul className="flex flex-1 flex-col gap-2">
             {sealList.map((item, index) => {
@@ -82,8 +82,8 @@ export function MarkVsSealComparison({
                   <article
                     className={`rounded-xl border px-3.5 py-3 shadow-sm ${
                       emphasized
-                        ? 'border-blue-700/30 bg-blue-50/55 ring-2 ring-blue-600/12 ring-offset-2 ring-offset-stone-50'
-                        : 'border-blue-200/60 bg-white/90 ring-1 ring-blue-900/[0.04]'
+                        ? 'border-pine-700/30 bg-pine-50/55 ring-2 ring-pine-600/12 ring-offset-2 ring-offset-stone-50'
+                        : 'border-pine-200/60 bg-white/90 ring-1 ring-pine-900/[0.04]'
                     }`}
                   >
                     <p className="text-sm font-medium text-zinc-900">{item.label}</p>
@@ -121,7 +121,7 @@ export function MarkVsSealComparison({
       </div>
 
       {note ? (
-        <p className="mt-4 rounded-lg border border-blue-200/60 bg-blue-50/25 px-4 py-3 text-sm leading-relaxed text-zinc-700">
+        <p className="mt-4 rounded-lg border border-pine-200/60 bg-pine-50/25 px-4 py-3 text-sm leading-relaxed text-zinc-700">
           {note}
         </p>
       ) : null}

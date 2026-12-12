@@ -9,7 +9,12 @@ const config = {
   theme: {
     extend: {
       colors: {
-        // Single accent: blue. Secondary/accent map to primary for consistency.
+        // Study and reader controls share the Explore palette.
+        pine: {
+          50: '#eff6f2', 100: '#dfede5', 200: '#bfd9cc', 300: '#97bfad',
+          400: '#71a38c', 500: '#417f69', 600: '#286e57', 700: '#205f50',
+          800: '#154f43', 900: '#103e35', 950: '#112f29',
+        },
         primary: {
           50: '#f0f9ff',
           100: '#e0f2fe',

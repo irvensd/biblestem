@@ -46,8 +46,8 @@ function RowStatusBadge({ kind }: { kind: JourneyBadge }) {
     kind === 'completed'
       ? 'bg-emerald-50/90 text-emerald-900 ring-emerald-200/85'
       : kind === 'current'
-        ? 'bg-blue-50 text-blue-900 ring-blue-200/90'
-        : 'bg-blue-50/40 text-blue-950/85 ring-blue-100/90'
+        ? 'bg-pine-50 text-pine-900 ring-pine-200/90'
+        : 'bg-pine-50/40 text-pine-950/85 ring-pine-100/90'
 
   const label =
     kind === 'completed' ? 'Completed' : kind === 'current' ? 'Current' : 'Recommended next'
@@ -197,7 +197,7 @@ export function FoundationsPathSection({ studies: orderedStudies }: FoundationsP
         {orderedStudies.length > 0 ? (
           <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-zinc-100" role="presentation">
             <div
-              className="h-full rounded-full bg-blue-700 transition-[width] duration-300"
+              className="h-full rounded-full bg-pine-700 transition-[width] duration-300"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -216,7 +216,7 @@ export function FoundationsPathSection({ studies: orderedStudies }: FoundationsP
           <div className="mt-3 flex min-w-0 flex-col gap-x-4 gap-y-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-y-1">
             <Link
               href={primaryCta.href}
-              className="inline-flex min-h-[44px] items-center py-2 text-sm font-semibold text-blue-800 underline-offset-2 hover:text-blue-950 hover:underline sm:min-h-0 sm:py-0"
+              className="inline-flex min-h-[44px] items-center py-2 text-sm font-semibold text-pine-800 underline-offset-2 hover:text-pine-950 hover:underline sm:min-h-0 sm:py-0"
             >
               {primaryCta.label}
             </Link>
@@ -275,11 +275,11 @@ export function FoundationsPathSection({ studies: orderedStudies }: FoundationsP
                     const metaDuration =
                       mins > 0 ? `${mins} min` : study.durationSummary.trim() || `${study.lessonsCount} lessons`
                     const rowHighlight =
-                      badge === 'current' && !complete ? 'bg-blue-50/40' : 'bg-white hover:bg-zinc-50/40'
+                      badge === 'current' && !complete ? 'bg-pine-50/40' : 'bg-white hover:bg-zinc-50/40'
 
                     const rowCtaClass =
                       badge === 'current'
-                        ? 'text-sm font-semibold text-blue-800 underline-offset-2 hover:text-blue-950 hover:underline'
+                        ? 'text-sm font-semibold text-pine-800 underline-offset-2 hover:text-pine-950 hover:underline'
                         : badge === 'completed'
                           ? 'text-sm font-medium text-zinc-600 underline-offset-2 hover:text-zinc-900 hover:underline'
                           : 'text-sm font-medium text-zinc-700 underline-offset-2 hover:text-zinc-900 hover:underline'
@@ -297,7 +297,7 @@ export function FoundationsPathSection({ studies: orderedStudies }: FoundationsP
                                 complete
                                   ? 'border-emerald-200/90 bg-emerald-50/80 text-emerald-800'
                                   : badge === 'current'
-                                    ? 'border-blue-300/80 bg-white text-blue-900'
+                                    ? 'border-pine-300/80 bg-white text-pine-900'
                                     : 'border-zinc-200 bg-zinc-50 text-zinc-600'
                               }`}
                               aria-hidden

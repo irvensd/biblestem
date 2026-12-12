@@ -25,7 +25,7 @@ function CompactRec({ study, paths }: { study: StudySeries; paths?: StudyPath[] 
       </div>
       <Link
         href={`/study-library/${study.slug}`}
-        className="mt-4 inline-block text-sm font-medium text-blue-800 hover:text-blue-900"
+        className="mt-4 inline-block text-sm font-medium text-pine-800 hover:text-pine-900"
       >
         View study
       </Link>
@@ -52,10 +52,10 @@ export function RecommendedStudies({ studies, paths }: RecommendedStudiesProps) 
             Browse the library or a learning path to find your next series.
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
-            <Link href="/study-library" className="text-sm font-medium text-blue-800 hover:text-blue-900">
+            <Link href="/study-library" className="text-sm font-medium text-pine-800 hover:text-pine-900">
               Study library
             </Link>
-            <Link href="/paths" className="text-sm font-medium text-blue-800 hover:text-blue-900">
+            <Link href="/paths" className="text-sm font-medium text-pine-800 hover:text-pine-900">
               View paths
             </Link>
           </div>

@@ -8,6 +8,7 @@ const isVercel = Boolean(process.env.VERCEL)
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  devIndicators: false,
   /** Browsers often request `/favicon.ico` by convention; serve the PNG asset there too. */
   async rewrites() {
     return [{ source: '/favicon.ico', destination: '/favicon.png' }]

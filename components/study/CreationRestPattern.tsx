@@ -33,7 +33,7 @@ const phaseLabel: Record<CreationRestPatternStageData['phase'], string> = {
 
 const phaseStyles: Record<CreationRestPatternStageData['phase'], string> = {
   forming: 'bg-zinc-100 text-zinc-700 ring-zinc-200/90',
-  filling: 'bg-blue-50/80 text-blue-900 ring-blue-200/80',
+  filling: 'bg-pine-50/80 text-pine-900 ring-pine-200/80',
   rest: 'bg-emerald-50/90 text-emerald-900 ring-emerald-200/80',
 }
 
@@ -89,7 +89,7 @@ export function CreationRestPattern({
               <article
                 className={`flex h-full flex-col rounded-xl border px-4 py-3.5 shadow-sm transition-[box-shadow,border-color] sm:min-h-[8.5rem] ${
                   emphasized
-                    ? 'border-blue-800/40 bg-blue-50/35 ring-2 ring-blue-800/25 ring-offset-2 ring-offset-stone-50'
+                    ? 'border-pine-800/40 bg-pine-50/35 ring-2 ring-pine-800/25 ring-offset-2 ring-offset-stone-50'
                     : 'border-zinc-200/90 bg-white/90 ring-1 ring-zinc-950/[0.03]'
                 }`}
               >

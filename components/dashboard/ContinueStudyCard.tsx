@@ -37,7 +37,7 @@ export function ContinueStudyCard({ active, allLessonsComplete }: ContinueStudyC
           <Button href={FIRST_STUDY_HREF}>Start God Is Love</Button>
         </div>
         <p className="mt-4 text-sm text-zinc-500">
-          <Link className="font-medium text-blue-800 hover:text-blue-900" href="/study-library">
+          <Link className="font-medium text-pine-800 hover:text-pine-900" href="/study-library">
             Browse the Study Library
           </Link>
         </p>
@@ -85,7 +85,7 @@ export function ContinueStudyCard({ active, allLessonsComplete }: ContinueStudyC
         </div>
         <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-100">
           <div
-            className="h-full rounded-full bg-blue-800/85 transition-[width] duration-300"
+            className="h-full rounded-full bg-pine-800/85 transition-[width] duration-300"
             style={{ width: `${Math.min(100, Math.max(0, active.progressPercent))}%` }}
           />
         </div>

@@ -26,7 +26,7 @@ function ExploreStudyCard({ study }: { study: StudySeries }) {
       </p>
       <Link
         href={`/study-library/${study.slug}`}
-        className="mt-3 inline-block text-sm font-medium text-blue-800 hover:text-blue-900"
+        className="mt-3 inline-block text-sm font-medium text-pine-800 hover:text-pine-900"
       >
         View study
       </Link>
@@ -55,7 +55,7 @@ export function ExploreNext({ studies, showNoSuggestionsEmpty }: ExploreNextProp
           ) : (
             <>
               <p className="text-sm text-zinc-600">Browse the library to find your next study.</p>
-              <Link href="/study-library" className="mt-3 inline-block text-sm font-medium text-blue-800 hover:text-blue-900">
+              <Link href="/study-library" className="mt-3 inline-block text-sm font-medium text-pine-800 hover:text-pine-900">
                 Study library
               </Link>
             </>

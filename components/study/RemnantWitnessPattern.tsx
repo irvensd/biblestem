@@ -70,7 +70,7 @@ export function RemnantWitnessPattern({
               <article
                 className={`relative rounded-xl border px-4 py-4 shadow-sm transition-[box-shadow,border-color] ${
                   emphasized
-                    ? 'border-blue-700/30 bg-blue-50/50 ring-2 ring-blue-600/15 ring-offset-2 ring-offset-stone-50'
+                    ? 'border-pine-700/30 bg-pine-50/50 ring-2 ring-pine-600/15 ring-offset-2 ring-offset-stone-50'
                     : 'border-zinc-200/90 bg-white/90 ring-1 ring-zinc-950/[0.03]'
                 }`}
               >
@@ -78,7 +78,7 @@ export function RemnantWitnessPattern({
                   <span
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold tabular-nums ${
                       emphasized
-                        ? 'bg-blue-800 text-white'
+                        ? 'bg-pine-800 text-white'
                         : 'bg-stone-100 text-zinc-700 ring-1 ring-zinc-200/80'
                     }`}
                     aria-hidden

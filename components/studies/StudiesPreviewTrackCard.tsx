@@ -1,5 +1,14 @@
 import Link from 'next/link'
+import Image from 'next/image'
+import { Icon } from '@/components/explore/Icon'
+import { artUrl } from '@/lib/explore/collections'
 import { formatPreviewTrackMeta, type StudyTrackDefinition } from '@/lib/study-tracks'
+
+export const trackArt = {
+  Beginner: 'connections',
+  Intermediate: 'timeline',
+  Advanced: 'manuscripts',
+}
 
 interface StudiesPreviewTrackCardProps {
   track: StudyTrackDefinition
@@ -8,17 +17,20 @@ interface StudiesPreviewTrackCardProps {
 
 export function StudiesPreviewTrackCard({ track, studyCount }: StudiesPreviewTrackCardProps) {
   return (
-    <article className="flex h-full min-w-0 flex-col rounded-xl border border-zinc-200/90 bg-white p-6 shadow-sm ring-1 ring-zinc-950/[0.03]">
-      <div className="mb-3 h-1 w-10 rounded-full bg-blue-800/50" />
-      <h2 className="text-lg font-semibold tracking-tight text-zinc-900">{track.publicLabel}</h2>
-      <p className="mt-1.5 text-xs text-zinc-500">{formatPreviewTrackMeta(studyCount, track.previewMetaLabel)}</p>
-      <p className="mt-3 min-h-[4.5rem] flex-1 text-sm leading-relaxed text-zinc-600">{track.sectionDescription}</p>
-      <Link
-        href={track.previewHref}
-        className="mt-6 inline-flex w-full min-h-[44px] items-center justify-center rounded-xl bg-blue-800 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-900 sm:w-auto"
-      >
-        {track.previewCta}
-      </Link>
-    </article>
+    <Link href={track.previewHref} className="bs-card bs-track">
+      <div className="bs-cover">
+        <Image src={artUrl(trackArt[track.level])} alt="" fill unoptimized />
+      </div>
+      <div className="bs-card-copy">
+        <div className="bs-eyebrow">
+          {formatPreviewTrackMeta(studyCount, track.previewMetaLabel)}
+        </div>
+        <h2>{track.publicLabel}</h2>
+        <p>{track.sectionDescription}</p>
+        <span className="bs-link">
+          {track.previewCta} <Icon name="arrow" size={18} />
+        </span>
+      </div>
+    </Link>
   )
 }

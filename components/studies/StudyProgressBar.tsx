@@ -22,7 +22,7 @@ export function StudyProgressBar({ percent, label }: StudyProgressBarProps) {
         aria-label={`Study progress ${clamped} percent`}
       >
         <div
-          className="h-full rounded-full bg-blue-800 transition-[width] duration-300 ease-out"
+          className="h-full rounded-full bg-pine-800 transition-[width] duration-300 ease-out"
           style={{ width: `${clamped}%` }}
         />
       </div>

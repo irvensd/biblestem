@@ -17,7 +17,7 @@ export function StudyPaths({ paths }: StudyPathsProps) {
               href={path.href}
               className={`block rounded-xl border px-4 py-3.5 transition-colors ${
                 path.isCurrent
-                  ? 'border-blue-800/25 bg-white ring-1 ring-blue-800/10'
+                  ? 'border-pine-800/25 bg-white ring-1 ring-pine-800/10'
                   : path.isRecommended
                     ? 'border-zinc-200/90 bg-white hover:border-zinc-300'
                     : 'border-zinc-200/90 bg-white/80 hover:border-zinc-300 hover:bg-white'
@@ -26,7 +26,7 @@ export function StudyPaths({ paths }: StudyPathsProps) {
               <div className="flex items-start justify-between gap-2">
                 <span className="text-sm font-semibold text-zinc-900">{path.label}</span>
                 {path.isCurrent ? (
-                  <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wide text-blue-800/90">
+                  <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wide text-pine-800/90">
                     Current
                   </span>
                 ) : path.isRecommended ? (

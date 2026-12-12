@@ -37,7 +37,7 @@ export function ProphecyTimeline({ label, heading = 'Timeline', items, footerNot
             key={`${item.dateLabel}-${item.title}-${index}`}
             className={`relative rounded-lg border px-4 py-3 md:px-5 md:py-4 ${
               item.highlight
-                ? 'border-blue-800/25 bg-blue-50/50 ring-1 ring-blue-800/15'
+                ? 'border-pine-800/25 bg-pine-50/50 ring-1 ring-pine-800/15'
                 : 'border-zinc-200/80 bg-stone-50/40'
             }`}
             aria-current={item.highlight && highlightCount === 1 ? 'step' : undefined}

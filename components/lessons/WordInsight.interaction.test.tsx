@@ -7,12 +7,12 @@ const dom = new JSDOM('<!doctype html><html><body><div id="root"></div></body></
   url: 'http://localhost/',
 })
 
+Object.defineProperty(globalThis, 'navigator', { value: dom.window.navigator, configurable: true })
 Object.assign(globalThis, {
   window: dom.window,
   document: dom.window.document,
   HTMLElement: dom.window.HTMLElement,
   HTMLButtonElement: dom.window.HTMLButtonElement,
-  navigator: dom.window.navigator,
   IS_REACT_ACT_ENVIRONMENT: true,
 })
 

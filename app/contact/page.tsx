@@ -34,16 +34,13 @@ const contactTopics = [
 
 export default function ContactPage() {
   return (
-    <>
-      <section className="border-b border-zinc-200/80 bg-stone-50 pb-6 pt-14 md:pb-8 md:pt-16">
-        <div className="container-shell">
-          <PageIntro
-            eyebrow="Contact"
-            title="Contact BibleStem"
-            description="General questions and ministry inquiries go to hello@biblestem.io. To report a bug, broken link, or lesson issue, use the in-app support form."
-          />
-        </div>
-      </section>
+    <div className="academy bs-info">
+      <PageIntro
+        art="connections"
+        eyebrow="Get in touch"
+        title="Contact BibleStem"
+        description="General questions and ministry inquiries go to hello@biblestem.io. To report a bug, broken link, or lesson issue, use the in-app support form."
+      />
 
       <div className="overflow-x-hidden pt-8 pb-12 md:pt-10 md:pb-14">
         <div className="container-shell">
@@ -59,7 +56,7 @@ export default function ContactPage() {
                 <ContactEmailLink
                   showAddress
                   subject="BibleStem inquiry"
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-blue-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-900"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-pine-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-pine-900"
                 />
                 <Button href={supportReportHref({ type: 'bug' })} variant="secondary" className="min-h-[44px]">
                   Report an issue
@@ -67,7 +64,7 @@ export default function ContactPage() {
               </div>
               <p className="mt-4 text-sm text-zinc-500">
                 Found a bug or content problem?{' '}
-                <Link href={supportReportHref({ type: 'bug' })} className="font-medium text-blue-800 hover:text-blue-900">
+                <Link href={supportReportHref({ type: 'bug' })} className="font-medium text-pine-800 hover:text-pine-900">
                   Open the support form
                 </Link>
                 . You do not need an account. Links from a lesson include the study and lesson name.
@@ -95,6 +92,6 @@ export default function ContactPage() {
           </div>
         </div>
       </div>
-    </>
+    </div>
   )
 }

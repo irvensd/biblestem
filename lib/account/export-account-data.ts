@@ -1,3 +1,4 @@
+import { loadTabSessions, tabKey } from '@/lib/arena/training'
 import { DASHBOARD_PROGRESS_STORAGE_KEY, readLocalProgress } from '@/lib/dashboard-local-progress'
 import { reflectionNotePlainText } from '@/lib/guided-reflection'
 import { getSupabaseBrowserClient } from '@/lib/supabase/client'
@@ -33,8 +34,12 @@ export async function downloadAccountExport(user: {
   const supabase = getSupabaseBrowserClient()
   if (!supabase) return { ok: false, message: 'Could not reach your account.' }
 
-  const [profileRes, progressRes, daysRes, notesRes, supportRes] = await Promise.all([
-    supabase.from('profiles').select('display_name, study_time_seconds, created_at, updated_at').eq('id', user.id).maybeSingle(),
+  const [profileRes, progressRes, daysRes, notesRes, supportRes, arenaRes] = await Promise.all([
+    supabase
+      .from('profiles')
+      .select('display_name, study_time_seconds, created_at, updated_at')
+      .eq('id', user.id)
+      .maybeSingle(),
     supabase
       .from('user_study_progress')
       .select('series_slug, lesson_slug, completed, current_step_index, total_steps, updated_at')
@@ -46,9 +51,28 @@ export async function downloadAccountExport(user: {
       .eq('user_id', user.id),
     supabase
       .from('support_requests')
-      .select('issue_type, message, page_url, study_slug, lesson_slug, step_number, status, created_at')
+      .select(
+        'issue_type, message, page_url, study_slug, lesson_slug, step_number, status, created_at',
+      )
+      .eq('user_id', user.id),
+    supabase
+      .from('arena_sessions')
+      .select(
+        'id, topic, difficulty, mode, topic_version, status, stage, version, created_at, updated_at',
+      )
       .eq('user_id', user.id),
   ])
+
+  // The site can run against the schema before Arena is provisioned.
+  if (arenaRes.error && !['PGRST205', '42P01'].includes(arenaRes.error.code)) {
+    return { ok: false, message: 'Could not export your Arena history. Please try again.' }
+  }
+  let arenaInTab
+  try {
+    arenaInTab = loadTabSessions(sessionStorage.getItem(tabKey(user.id)))
+  } catch {
+    arenaInTab = null
+  }
 
   const payload = {
     exportedAt: new Date().toISOString(),
@@ -67,7 +91,9 @@ export async function downloadAccountExport(user: {
           content: reflectionNotePlainText(typeof row.content === 'string' ? row.content : ''),
         })),
     supportRequests: supportRes.error ? [] : (supportRes.data ?? []),
+    arenaSessions: arenaRes.data ?? [],
     onThisDevice: {
+      arenaSessions: arenaInTab,
       progress: readLocalProgress(),
       notes: localNotes(),
     },
@@ -85,8 +111,13 @@ export async function downloadAccountExport(user: {
 }
 
 /** Remove progress and notes stored only in this browser. */
-export function clearLocalAccountData(): void {
+export function clearLocalAccountData(userId: string): void {
   if (typeof window === 'undefined') return
+  try {
+    sessionStorage.removeItem(tabKey(userId))
+  } catch {
+    /* Storage can be disabled independently of localStorage. */
+  }
   try {
     const keys: string[] = []
     for (let i = 0; i < localStorage.length; i++) {

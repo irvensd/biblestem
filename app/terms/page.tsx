@@ -13,16 +13,13 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <>
-      <section className="border-b border-zinc-200/80 bg-stone-50 pb-6 pt-14 md:pb-8 md:pt-16">
-        <div className="container-shell">
-          <PageIntro
-            eyebrow="Terms"
-            title="Terms of Use"
-            description="These terms cover use of the BibleStem study site. Creating an account means you agree to them and confirm that you are at least 13 years old."
-          />
-        </div>
-      </section>
+    <div className="academy bs-info">
+      <PageIntro
+        art="manuscripts"
+        eyebrow="Site policies"
+        title="Terms of Use"
+        description="These terms cover use of the BibleStem study site. Creating an account means you agree to them and confirm that you are at least 13 years old."
+      />
 
       <div className="overflow-x-hidden pt-8 pb-14 md:pt-10 md:pb-16">
         <div className="container-shell">
@@ -41,7 +38,7 @@ export default function TermsPage() {
               <p className="mt-3">
                 You must be at least 13 years old to create an account or submit a support request. By checking the box
                 on the sign-up form, you confirm that you meet this age and that you agree to these terms and the{' '}
-                <Link href="/privacy" className="font-medium text-blue-800 hover:text-blue-900">
+                <Link href="/privacy" className="font-medium text-pine-800 hover:text-pine-900">
                   Privacy Policy
                 </Link>
                 .
@@ -79,7 +76,7 @@ export default function TermsPage() {
               <h2 className="text-xl font-semibold tracking-tight text-zinc-900">Contact</h2>
               <p className="mt-3">
                 Questions about these terms:{' '}
-                <a className="font-medium text-blue-800 hover:text-blue-900" href={`mailto:${BIBLESTEM_CONTACT_EMAIL}`}>
+                <a className="font-medium text-pine-800 hover:text-pine-900" href={`mailto:${BIBLESTEM_CONTACT_EMAIL}`}>
                   {BIBLESTEM_CONTACT_EMAIL}
                 </a>
                 .
@@ -88,6 +85,6 @@ export default function TermsPage() {
           </article>
         </div>
       </div>
-    </>
+    </div>
   )
 }

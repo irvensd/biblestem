@@ -15,26 +15,23 @@ export default function MisunderstoodPassagesPage() {
   const passages = getMisunderstoodPassagesWithThreads()
 
   return (
-    <>
-      <section className="border-b border-zinc-200/80 bg-stone-50 pb-14 pt-16 md:pb-16 md:pt-20">
-        <div className="container-shell">
-          <PageIntro
-            eyebrow="COLLECTION"
-            title="Misunderstood Passages"
-            description={
-              <>
-                Some Bible texts are quoted quickly but rarely studied carefully. These lessons slow down, compare
-                Scripture with Scripture, and let the Bible explain itself.
-                <span className="mt-4 block text-sm text-zinc-500">
-                  Start with passages about death, the soul, resurrection, hell, and spiritualism.
-                </span>
-              </>
-            }
-          />
-        </div>
-      </section>
+    <div className="academy bs-info">
+      <PageIntro
+        art="manuscripts"
+        eyebrow="COLLECTION"
+        title="Misunderstood Passages"
+        description={
+          <>
+            Some Bible texts are quoted quickly but rarely studied carefully. These lessons slow down, compare
+            Scripture with Scripture, and let the Bible explain itself.
+            <span className="mt-4 block text-sm text-zinc-500">
+              Start with passages about death, the soul, resurrection, hell, and spiritualism.
+            </span>
+          </>
+        }
+      />
 
-      <div className="section-space border-b border-zinc-200/80 bg-[#fafaf9]">
+      <div className="py-10 md:py-12">
         <div className="container-shell max-w-4xl">
           <div className="rounded-xl border border-zinc-200/90 bg-white p-6 shadow-sm ring-1 ring-zinc-950/[0.03] md:p-8">
             <h2 className="text-lg font-semibold tracking-tight text-zinc-900">Why this collection exists</h2>
@@ -62,6 +59,6 @@ export default function MisunderstoodPassagesPage() {
           </section>
         </div>
       </div>
-    </>
+    </div>
   )
 }

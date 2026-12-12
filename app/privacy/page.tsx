@@ -15,16 +15,13 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   const site = getSiteUrl()
   return (
-    <>
-      <section className="border-b border-zinc-200/80 bg-stone-50 pb-6 pt-14 md:pb-8 md:pt-16">
-        <div className="container-shell">
-          <PageIntro
-            eyebrow="Privacy"
-            title="Privacy Policy"
-            description="BibleStem is a free Bible study platform. This page explains what we collect, why we collect it, and how to reach us. You must be at least 13 years old to create an account."
-          />
-        </div>
-      </section>
+    <div className="academy bs-info">
+      <PageIntro
+        art="history"
+        eyebrow="Your data"
+        title="Privacy Policy"
+        description="BibleStem is a free Bible study platform. This page explains what we collect, why we collect it, and how to reach us. You must be at least 13 years old to create an account."
+      />
 
       <div className="overflow-x-hidden pt-8 pb-14 md:pt-10 md:pb-16">
         <div className="container-shell">
@@ -33,7 +30,7 @@ export default function PrivacyPage() {
               <h2 className="text-xl font-semibold tracking-tight text-zinc-900">Who we are</h2>
               <p className="mt-3">
                 BibleStem operates the study site at {site}. Questions about this policy go to{' '}
-                <a className="font-medium text-blue-800 hover:text-blue-900" href={`mailto:${BIBLESTEM_CONTACT_EMAIL}`}>
+                <a className="font-medium text-pine-800 hover:text-pine-900" href={`mailto:${BIBLESTEM_CONTACT_EMAIL}`}>
                   {BIBLESTEM_CONTACT_EMAIL}
                 </a>
                 .
@@ -58,6 +55,12 @@ export default function PrivacyPage() {
                   password in plain text.
                 </li>
                 <li>Study progress, lesson notes, and the name shown in your dashboard greeting.</li>
+                <li>
+                  Arena saves your topic, difficulty, mode, stage, status, and timestamps so you can
+                  resume practice. Signed-in sessions use your account when cloud storage is available.
+                  Preview sessions and sessions without cloud support stay in the current browser tab.
+                  BibleStem does not save or send your scratchpad text.
+                </li>
                 <li>
                   Support reports: the message you write, the page you were on, optional study and lesson names, and
                   basic browser details (user agent, language, and window size) so we can reproduce a bug.
@@ -87,7 +90,7 @@ export default function PrivacyPage() {
               <h2 className="text-xl font-semibold tracking-tight text-zinc-900">How long we keep it</h2>
               <p className="mt-3">
                 We keep account, progress, and note data while your account is open. Support messages are kept so we
-                can fix the issue and see patterns in reports. Deleting your account removes the profile, progress, and
+                can fix the issue and see patterns in reports. Deleting your account removes the profile, progress, Arena history, and
                 notes tied to it. Messages you already sent to support stay, without your account attached.
               </p>
             </section>
@@ -96,7 +99,7 @@ export default function PrivacyPage() {
               <h2 className="text-xl font-semibold tracking-tight text-zinc-900">Download or delete your data</h2>
               <p className="mt-3">
                 Signed in, open{' '}
-                <Link href="/settings#settings-data" className="font-medium text-blue-800 hover:text-blue-900">
+                <Link href="/settings#settings-data" className="font-medium text-pine-800 hover:text-pine-900">
                   Settings → Your data
                 </Link>{' '}
                 to download a copy of your account, progress, and notes, or to delete the account. You can also change
@@ -110,7 +113,7 @@ export default function PrivacyPage() {
               <p className="mt-3">
                 You can update your display name and email in Settings, download your data, delete your account, and
                 sign out on this device. You can also read the{' '}
-                <Link href="/terms" className="font-medium text-blue-800 hover:text-blue-900">
+                <Link href="/terms" className="font-medium text-pine-800 hover:text-pine-900">
                   Terms of Use
                 </Link>
                 .
@@ -119,6 +122,6 @@ export default function PrivacyPage() {
           </article>
         </div>
       </div>
-    </>
+    </div>
   )
 }

@@ -64,7 +64,7 @@ export function ChurchCommunityPattern({
               <article
                 className={`rounded-xl border px-4 py-4 shadow-sm transition-[box-shadow,border-color] sm:min-h-[5.5rem] ${
                   emphasized
-                    ? 'border-blue-700/30 bg-blue-50/50 ring-2 ring-blue-600/15 ring-offset-2 ring-offset-stone-50'
+                    ? 'border-pine-700/30 bg-pine-50/50 ring-2 ring-pine-600/15 ring-offset-2 ring-offset-stone-50'
                     : 'border-zinc-200/90 bg-white/90 ring-1 ring-zinc-950/[0.03]'
                 }`}
               >

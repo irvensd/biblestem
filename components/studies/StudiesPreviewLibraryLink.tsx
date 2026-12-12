@@ -11,10 +11,9 @@ export function StudiesPreviewLibraryLink() {
 
   return (
     <p className="mt-4 text-sm text-zinc-600">
-      Signed in?{' '}
       <Link
         href="/study-library"
-        className="font-medium text-blue-800 underline-offset-2 hover:text-blue-900 hover:underline"
+        className="font-medium text-pine-800 underline-offset-2 hover:text-pine-900 hover:underline"
       >
         Go to full Study Library
       </Link>

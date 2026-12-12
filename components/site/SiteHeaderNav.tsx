@@ -1,94 +1,99 @@
 'use client'
-
-import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useRef, useState } from 'react'
 import { isSiteNavActive, useSiteNavLinks } from '@/hooks/useSiteNavLinks'
+import { Icon, Wordmark } from '@/components/explore/Icon'
+import { findCollections } from '@/lib/explore/collections'
 
 export function SiteHeaderNav() {
-  const pathname = usePathname()
   const { logoHref, links } = useSiteNavLinks()
-
+  const path = usePathname()
   return (
-    <div className="flex min-w-0 flex-1 items-center gap-4 md:gap-6 lg:gap-8">
-      <Link
-        href={logoHref}
-        prefetch
-        aria-label="BibleStem home"
-        className="relative isolate z-[1] flex min-w-0 shrink-0 items-center gap-2.5 rounded-sm outline-none ring-offset-2 transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-blue-800 sm:gap-3"
-      >
-        <Image
-          src="/logo.png"
-          alt=""
-          width={96}
-          height={96}
-          className="biblestem-logo-img h-11 w-11 shrink-0 sm:h-12 sm:w-12"
-          decoding="async"
-          priority
-        />
-        <span className="hidden truncate text-base font-semibold tracking-tight text-zinc-900 sm:inline sm:text-lg">
-          BibleStem
-        </span>
+    <>
+      <Link href={logoHref} aria-label="BibleStem home">
+        <Wordmark />
       </Link>
-
-      <nav className="hidden min-w-0 items-center gap-1 lg:gap-1.5 xl:gap-2 md:flex" aria-label="Primary">
-        {links.map((link) => {
-          const active = !link.external && isSiteNavActive(pathname, link.href)
-          const linkClass =
-            link.emphasis === 'cta'
-              ? `shrink-0 rounded-full border px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-50 ${
-                  active
-                    ? 'border-blue-900 bg-blue-900 text-white shadow-sm hover:bg-blue-950'
-                    : 'border-blue-800/40 bg-blue-800/[0.07] text-blue-950 hover:border-blue-800/55 hover:bg-blue-800/12'
-                }`
-              : `shrink-0 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-50 ${
-                  active
-                    ? 'bg-zinc-200/80 text-zinc-950 shadow-sm'
-                    : 'text-zinc-700 hover:bg-zinc-100/90 hover:text-zinc-950'
-                }`
-
-          if (link.external) {
-            return (
-              <a
-                key={`${link.href}-${link.label}`}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                title="BibleStem Threads apparel shop"
-                className={linkClass}
-              >
-                {link.label}
-              </a>
-            )
-          }
-
-          if (link.emphasis === 'cta') {
-            return (
-              <Link
-                key={`${link.href}-${link.label}`}
-                href={link.href}
-                prefetch
-                aria-current={active ? 'page' : undefined}
-                className={linkClass}
-              >
-                {link.label}
-              </Link>
-            )
-          }
-
-          return (
-            <Link
-              key={`${link.href}-${link.label}`}
-              href={link.href}
-              prefetch
-              aria-current={active ? 'page' : undefined}
-              className={linkClass}
-            >
-              {link.label}
-            </Link>
-          )
-        })}
+      <nav aria-label="Primary" className="bs-nav">
+        {links.map(({ href, label }) => (
+          <Link
+            key={href}
+            href={href}
+            aria-current={isSiteNavActive(path, href) ? 'page' : undefined}
+          >
+            {label}
+          </Link>
+        ))}
       </nav>
-    </div>
+    </>
+  )
+}
+
+export function SearchControl() {
+  const ref = useRef<HTMLDialogElement>(null)
+  const [query, setQuery] = useState('')
+  const results = findCollections(query)
+  return (
+    <>
+      <button
+        type="button"
+        aria-label="Search BibleStem"
+        className="bs-icon-btn"
+        onClick={() => {
+          setQuery('')
+          ref.current?.showModal()
+          ref.current?.querySelector('input')?.focus()
+        }}
+      >
+        <Icon name="search" size={22} />
+      </button>
+      <dialog
+        ref={ref}
+        aria-label="Search collections"
+        className="bs-search"
+        onClick={(e) => {
+          if (e.target === ref.current) ref.current.close()
+        }}
+      >
+        <div>
+          <div className="bs-row">
+            <Icon name="search" />
+            <input
+              aria-label="Search collections"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search passages, places, topics…"
+            />
+            <button
+              className="bs-icon-btn"
+              aria-label="Close search"
+              onClick={() => ref.current?.close()}
+            >
+              <Icon name="close" />
+            </button>
+          </div>
+          <div className="bs-results">
+            {results.map((item) => (
+              <Link
+                key={item.slug}
+                href={'/explore/' + item.slug}
+                onClick={() => ref.current?.close()}
+              >
+                <Icon name={item.icon} />
+                {item.title}
+                <Icon name="right" size={16} />
+              </Link>
+            ))}
+            {!results.length && <p>No collections match. Try Isaiah, maps or history.</p>}
+            <Link href="/studies" onClick={() => ref.current?.close()}>
+              <Icon name="book" />
+              Browse Bible studies
+              <Icon name="right" size={16} />
+            </Link>
+          </div>
+        </div>
+      </dialog>
+    </>
   )
 }

@@ -153,7 +153,12 @@ export function LessonReader({ study, lesson, content, initialStepIndex = 0 }: L
   const reviewHref = `/study-library/${study.slug}/lesson/${lesson.slug}`
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'instant'
+        : 'smooth',
+    })
   }, [index, complete])
 
   useEffect(() => {
@@ -251,6 +256,20 @@ export function LessonReader({ study, lesson, content, initialStepIndex = 0 }: L
 
   return (
     <LessonLayout
+      heading={
+        <LessonHeader
+          backHref={backHref}
+          seriesSlug={study.slug}
+          seriesTitle={study.title}
+          lessonTitle={lesson.title}
+          stepLabel={
+            complete
+              ? ''
+              : lessonProgressLabel(index, total, deeperWorkflow, { pct: stepThroughPct })
+          }
+          showCompleteLabel={complete}
+        />
+      }
       progress={progress}
       stepIndex={complete ? undefined : index}
       totalSteps={complete ? undefined : total}
@@ -258,17 +277,7 @@ export function LessonReader({ study, lesson, content, initialStepIndex = 0 }: L
       sideRail={sideRail}
       mobileLessonMap={mobileMap}
     >
-      <LessonHeader
-        backHref={backHref}
-        seriesTitle={study.title}
-        lessonTitle={lesson.title}
-        stepLabel={
-          complete ? '' : lessonProgressLabel(index, total, deeperWorkflow, { pct: stepThroughPct })
-        }
-        showCompleteLabel={complete}
-      />
-
-      <main className="min-h-[50vh] pb-6">
+      <article className="study-text">
         {complete ? (
           <CompletionScreen
             seriesSlug={study.slug}
@@ -284,7 +293,9 @@ export function LessonReader({ study, lesson, content, initialStepIndex = 0 }: L
             reviewLessonHref={reviewHref}
             backToSeriesHref={backHref}
             scriptureThread={scriptureThreadForLesson ?? undefined}
-            scriptureChains={scriptureChainsForLesson.length > 0 ? scriptureChainsForLesson : undefined}
+            scriptureChains={
+              scriptureChainsForLesson.length > 0 ? scriptureChainsForLesson : undefined
+            }
             wordInsightLines={wordInsightLines.length > 0 ? wordInsightLines : undefined}
             misunderstoodPassage={misunderstoodPassage}
           />
@@ -312,7 +323,7 @@ export function LessonReader({ study, lesson, content, initialStepIndex = 0 }: L
             />
           </div>
         )}
-      </main>
+      </article>
 
       {deeperWorkflow && sideRail && !complete ? (
         <div className="mt-10 border-t border-zinc-200/70 pt-8 lg:hidden">{sideRail}</div>

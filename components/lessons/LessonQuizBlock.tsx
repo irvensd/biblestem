@@ -42,7 +42,7 @@ export type LessonQuizBlockProps = {
   onPassingChange: (passed: boolean) => void
 }
 
-const controlClass = `inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-blue-800 px-5 text-sm font-medium text-white hover:bg-blue-900 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none sm:w-auto ${READER_FOCUS_RING}`
+const controlClass = `inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-pine-800 px-5 text-sm font-medium text-white hover:bg-pine-900 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none sm:w-auto ${READER_FOCUS_RING}`
 
 export function LessonQuizBlock({ quiz, studySlug, lessonSlug, userId, onPassingChange }: LessonQuizBlockProps) {
   const { settings, questions } = quiz
@@ -163,7 +163,7 @@ export function LessonQuizBlock({ quiz, studySlug, lessonSlug, userId, onPassing
           )}
         </p>
         {settings.allowRetake && !passed ? (
-          <button type="button" onClick={handleRetake} className={`mt-3 text-sm font-medium text-blue-800 hover:text-blue-900 ${READER_FOCUS_RING}`}>
+          <button type="button" onClick={handleRetake} className={`mt-3 text-sm font-medium text-pine-800 hover:text-pine-900 ${READER_FOCUS_RING}`}>
             Retake quiz
           </button>
         ) : null}
@@ -212,7 +212,7 @@ export function LessonQuizBlock({ quiz, studySlug, lessonSlug, userId, onPassing
           aria-labelledby={progressId}
         >
           <div
-            className="h-full bg-blue-800 motion-reduce:transition-none"
+            className="h-full bg-pine-800 motion-reduce:transition-none"
             style={{ width: `${(index + 1) / questions.length * 100}%` }}
           />
         </div>
@@ -395,7 +395,7 @@ function OptionRow({
       htmlFor={inputId}
       className={`flex cursor-pointer items-start gap-3 rounded-lg border px-3 py-2.5 text-sm motion-reduce:transition-none ${
         selected && !checked
-          ? 'border-blue-800 bg-blue-50/90 text-zinc-900'
+          ? 'border-pine-800 bg-pine-50/90 text-zinc-900'
           : 'border-zinc-200/90 bg-stone-50/50 text-zinc-800 hover:border-zinc-300'
       } ${showCorrect ? 'border-emerald-700/35 bg-emerald-50/45' : ''} ${showWrong ? 'border-red-300/70 bg-red-50/35' : ''}`}
     >
@@ -403,7 +403,7 @@ function OptionRow({
         id={inputId}
         type={kind}
         name={kind === 'radio' ? `quiz-${name}` : undefined}
-        className={`mt-1 shrink-0 accent-blue-800 ${READER_FOCUS_RING}`}
+        className={`mt-1 shrink-0 accent-pine-800 ${READER_FOCUS_RING}`}
         checked={selected}
         disabled={checked}
         onChange={onToggle}

@@ -214,8 +214,8 @@ function renderBlock(block: LessonContentBlock, reflectionContext?: ReflectionNo
       )
     case 'deeperPracticeCallout':
       return (
-        <DeeperSubtleCallout className="border-indigo-200/60 bg-indigo-50/30">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-indigo-900/70">{block.title}</p>
+        <DeeperSubtleCallout className="border-pine-200/60 bg-pine-50/30">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-pine-900/70">{block.title}</p>
           <div className="mt-3">
             <LessonTextRenderer text={block.text} />
           </div>

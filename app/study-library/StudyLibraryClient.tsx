@@ -65,7 +65,7 @@ function FilterSelect({ value, options, ariaLabel, onChange, className = '' }: F
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((x) => !x)}
-        className="inline-flex w-full min-h-[44px] items-center justify-between rounded-lg border border-zinc-300/90 bg-white px-3 py-2 text-left text-sm text-zinc-900 outline-none ring-blue-200/80 transition-[box-shadow,border-color] hover:border-zinc-400/90 focus:border-zinc-300 focus:ring-2 focus:ring-offset-0"
+        className="inline-flex w-full min-h-[44px] items-center justify-between rounded-lg border border-zinc-300/90 bg-white px-3 py-2 text-left text-sm text-zinc-900 outline-none ring-pine-200/80 transition-[box-shadow,border-color] hover:border-zinc-400/90 focus:border-zinc-300 focus:ring-2 focus:ring-offset-0"
       >
         <span className="truncate">{active?.label}</span>
         <svg
@@ -190,7 +190,7 @@ export function StudyLibraryClient({ paths, allSeries }: StudyLibraryClientProps
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by title, topic, or Scripture..."
-              className="min-h-[44px] w-full min-w-0 rounded-lg border border-zinc-300/90 bg-white px-3 py-2 text-sm text-zinc-900 outline-none transition-[box-shadow,border-color] placeholder:text-zinc-400 hover:border-zinc-400/90 focus:border-zinc-300 focus:ring-2 focus:ring-blue-200/80 focus:ring-offset-0"
+              className="min-h-[44px] w-full min-w-0 rounded-lg border border-zinc-300/90 bg-white px-3 py-2 text-sm text-zinc-900 outline-none transition-[box-shadow,border-color] placeholder:text-zinc-400 hover:border-zinc-400/90 focus:border-zinc-300 focus:ring-2 focus:ring-pine-200/80 focus:ring-offset-0"
             />
           </label>
           <FilterSelect

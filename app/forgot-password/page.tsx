@@ -1,3 +1,4 @@
+import { AccountPage } from '@/components/auth/AccountPage'
 import type { Metadata } from 'next'
 import { ForgotPasswordForm } from '@/app/forgot-password/ForgotPasswordForm'
 
@@ -8,5 +9,13 @@ export const metadata: Metadata = {
 }
 
 export default function ForgotPasswordPage() {
-  return <ForgotPasswordForm />
+  return (
+    <AccountPage
+      eyebrow="Account recovery"
+      title="Reset your password"
+      description="Enter the email address you use for BibleStem."
+    >
+      <ForgotPasswordForm />
+    </AccountPage>
+  )
 }

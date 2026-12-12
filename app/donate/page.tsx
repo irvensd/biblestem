@@ -94,13 +94,13 @@ function CompactCard({
 }) {
   return (
     <div className="flex h-full min-w-0 flex-col rounded-xl border border-zinc-200/90 bg-white p-5 shadow-sm ring-1 ring-zinc-950/[0.03]">
-      <div className="mb-2.5 h-1 w-10 rounded-full bg-blue-800/50" />
+      <div className="mb-2.5 h-1 w-10 rounded-full bg-[#b28c4c]" />
       <h3 className="text-base font-semibold tracking-tight text-zinc-900">{title}</h3>
       <p className="mt-1.5 flex-1 text-sm leading-relaxed text-zinc-600">{body}</p>
       {ctaLabel && href ? (
         <Link
           href={href}
-          className="mt-4 inline-flex min-h-[44px] items-center text-sm font-medium text-blue-800 hover:text-blue-900"
+          className="mt-4 inline-flex min-h-[44px] items-center text-sm font-medium text-pine-800 hover:text-pine-900"
         >
           {ctaLabel}
         </Link>
@@ -111,16 +111,13 @@ function CompactCard({
 
 export default function DonatePage() {
   return (
-    <>
-      <section className="border-b border-zinc-200/80 bg-stone-50 pb-6 pt-14 md:pb-8 md:pt-16">
-        <div className="container-shell">
-          <PageIntro
-            eyebrow="Support"
-            title="Help keep deep Bible study free."
-            description="A free account is required to read lessons, and there is no paid tier. Giving options are coming soon. You can still support the work by studying, sharing, and helping improve the platform."
-          />
-        </div>
-      </section>
+    <div className="academy bs-info">
+      <PageIntro
+        art="timeline"
+        eyebrow="Support"
+        title="Help keep deep Bible study free."
+        description="A free account is required to read lessons, and there is no paid tier. Giving options are coming soon. You can still support the work by studying, sharing, and helping improve the platform."
+      />
 
       <div className="overflow-x-hidden pt-8 pb-10 md:pt-10 md:pb-12">
         <div className="container-shell">
@@ -175,7 +172,7 @@ export default function DonatePage() {
                     key={card.title}
                     className="rounded-xl border border-zinc-200/90 bg-white p-5 shadow-sm ring-1 ring-zinc-950/[0.03]"
                   >
-                    <div className="mb-2.5 h-1 w-10 rounded-full bg-blue-800/50" />
+                    <div className="mb-2.5 h-1 w-10 rounded-full bg-[#b28c4c]" />
                     <h3 className="text-base font-semibold tracking-tight text-zinc-900">{card.title}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">{card.description}</p>
                   </div>
@@ -200,6 +197,6 @@ export default function DonatePage() {
           </div>
         </div>
       </div>
-    </>
+    </div>
   )
 }

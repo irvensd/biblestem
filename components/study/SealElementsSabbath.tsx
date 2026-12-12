@@ -56,7 +56,7 @@ export function SealElementsSabbath({
         {subtitle ? (
           <p className="mt-2 text-sm leading-relaxed text-zinc-600 md:text-[0.9375rem]">{subtitle}</p>
         ) : (
-          <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-blue-900/75">{sourceReference}</p>
+          <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-pine-900/75">{sourceReference}</p>
         )}
       </header>
 
@@ -68,11 +68,11 @@ export function SealElementsSabbath({
               <article
                 className={`flex h-full flex-col rounded-xl border px-4 py-4 shadow-sm transition-[box-shadow,border-color] ${
                   emphasized
-                    ? 'border-blue-700/35 bg-blue-50/50 ring-2 ring-blue-600/12 ring-offset-2 ring-offset-stone-50'
-                    : 'border-blue-200/70 bg-white/90 ring-1 ring-blue-900/[0.04]'
+                    ? 'border-pine-700/35 bg-pine-50/50 ring-2 ring-pine-600/12 ring-offset-2 ring-offset-stone-50'
+                    : 'border-pine-200/70 bg-white/90 ring-1 ring-pine-900/[0.04]'
                 }`}
               >
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-blue-800/80">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-pine-800/80">
                   {element.label}
                 </p>
                 <p className="mt-2 text-sm font-semibold leading-snug text-zinc-900">{element.text}</p>

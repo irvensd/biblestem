@@ -1,13 +1,16 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Lora } from 'next/font/google'
 import './globals.css'
+import './academy.css'
+import './studies.css'
+import './account.css'
 import { DemoAuthProvider } from '@/components/auth/DemoAuthProvider'
 import { SiteHeader } from '@/components/site/SiteHeader'
 import { SiteFooter } from '@/components/site/SiteFooter'
 import { getSiteUrl } from '@/lib/site-url'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' })
-const lora = Lora({ subsets: ['latin'], variable: '--font-scripture' })
+const lora = Lora({ style: ['normal', 'italic'], subsets: ['latin'], variable: '--font-scripture' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),

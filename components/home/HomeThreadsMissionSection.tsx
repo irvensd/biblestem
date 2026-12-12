@@ -18,6 +18,7 @@ const threadsPillars = [
 
 /** Explains how BibleStem Threads apparel supports the free study platform. */
 export function HomeThreadsMissionSection() {
+  if (!BIBLESTEM_THREADS_URL) return null
   return (
     <section className="border-b border-zinc-200/80 bg-stone-50 py-12 md:py-16">
       <div className="container-shell">
@@ -48,13 +49,13 @@ export function HomeThreadsMissionSection() {
             href={BIBLESTEM_THREADS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-blue-800 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-900 sm:w-auto"
+            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-pine-800 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-pine-900 sm:w-auto"
           >
             Shop BibleStem Threads
           </a>
           <Link
             href="/about"
-            className="inline-flex min-h-[44px] items-center justify-center text-sm font-medium text-blue-800 hover:text-blue-900"
+            className="inline-flex min-h-[44px] items-center justify-center text-sm font-medium text-pine-800 hover:text-pine-900"
           >
             Learn about the ecosystem
           </Link>

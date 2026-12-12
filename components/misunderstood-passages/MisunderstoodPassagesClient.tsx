@@ -46,7 +46,7 @@ export function MisunderstoodPassagesClient({ passages }: { passages: Misunderst
             key={p.id}
             className="flex min-w-0 flex-col rounded-xl border border-zinc-200/90 bg-white p-5 shadow-sm ring-1 ring-zinc-950/[0.03] md:p-6"
           >
-            <div className="mb-3 h-1 w-10 shrink-0 rounded-full bg-blue-800/55" aria-hidden />
+            <div className="mb-3 h-1 w-10 shrink-0 rounded-full bg-pine-800/55" aria-hidden />
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-400">{p.reference}</p>
             <h3 className="mt-2 text-lg font-semibold tracking-tight text-zinc-900">{p.title}</h3>
 

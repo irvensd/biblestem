@@ -91,9 +91,9 @@ export function ProphecyTimeline2300({
                 ))}
               </div>
             </div>
-            <div className="flex min-w-0 flex-[1.2] flex-col justify-center rounded-xl border border-blue-900/25 bg-blue-950/5 px-3 py-3 ring-1 ring-blue-900/10">
-              <p className="text-xs font-semibold text-blue-950">{PROPHECY_TIMELINE_2300_REMAINDER.title}</p>
-              <p className="mt-1 text-[11px] text-blue-900/85">
+            <div className="flex min-w-0 flex-[1.2] flex-col justify-center rounded-xl border border-pine-900/25 bg-pine-950/5 px-3 py-3 ring-1 ring-pine-900/10">
+              <p className="text-xs font-semibold text-pine-950">{PROPHECY_TIMELINE_2300_REMAINDER.title}</p>
+              <p className="mt-1 text-[11px] text-pine-900/85">
                 {PROPHECY_TIMELINE_2300_REMAINDER.from} to {PROPHECY_TIMELINE_2300_REMAINDER.to}
               </p>
             </div>
@@ -122,7 +122,7 @@ function TimelineNode({
     <div
       className={`rounded-xl border px-4 py-3 shadow-sm ${
         variant === 'end'
-          ? 'border-blue-900/30 bg-blue-950/5 ring-1 ring-blue-900/10'
+          ? 'border-pine-900/30 bg-pine-950/5 ring-1 ring-pine-900/10'
           : 'border-zinc-200/90 bg-white ring-1 ring-zinc-950/[0.03]'
       }`}
     >
@@ -146,7 +146,7 @@ function SegmentCard({
   const toneClass =
     tone === 'light'
       ? 'border-sky-300/70 bg-sky-50/50 ring-sky-200/50'
-      : 'border-blue-900/25 bg-blue-950/5 ring-blue-900/10'
+      : 'border-pine-900/25 bg-pine-950/5 ring-pine-900/10'
   return (
     <div className={`rounded-xl border px-4 py-3 shadow-sm ring-1 ${toneClass}`}>
       <p className="text-sm font-semibold text-zinc-900">{title}</p>
@@ -183,7 +183,7 @@ function MarkerChip({
     <span
       className={`inline-flex flex-col rounded-lg px-2.5 py-1.5 text-left ring-1 ${
         highlight
-          ? 'bg-blue-800 text-white ring-blue-900/30'
+          ? 'bg-pine-800 text-white ring-pine-900/30'
           : 'bg-white text-zinc-800 ring-zinc-200/90'
       }`}
     >
@@ -211,7 +211,7 @@ function EndpointPill({ year, label, accent }: { year: string; label: string; ac
     <div
       className={`flex w-28 shrink-0 flex-col justify-center rounded-xl border px-3 py-3 text-center shadow-sm ${
         accent === 'end'
-          ? 'border-blue-900/30 bg-blue-950/5 ring-1 ring-blue-900/10'
+          ? 'border-pine-900/30 bg-pine-950/5 ring-1 ring-pine-900/10'
           : 'border-zinc-200/90 bg-white ring-1 ring-zinc-950/[0.03]'
       }`}
     >

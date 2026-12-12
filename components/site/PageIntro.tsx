@@ -1,24 +1,24 @@
-import { type ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { AcademyBanner } from '@/components/explore/AcademyBanner'
 
 interface PageIntroProps {
+  art: string
   eyebrow: string
   title: string
-  description?: ReactNode
-  /** When true, shows the short editorial rule under the eyebrow (homepage pattern). */
-  showRule?: boolean
-  /** Override width; defaults to `max-w-2xl`. */
-  className?: string
+  description: ReactNode
+  children?: ReactNode
 }
 
-export function PageIntro({ eyebrow, title, description, showRule = true, className }: PageIntroProps) {
+export function PageIntro({ art, eyebrow, title, description, children }: PageIntroProps) {
   return (
-    <div className={className ?? 'max-w-2xl'}>
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">{eyebrow}</p>
-      {showRule ? <div className="mt-3 h-px w-12 bg-zinc-300" aria-hidden /> : null}
-      <h1 className="mt-5 break-words text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl md:text-[2rem] md:leading-tight">
-        {title}
-      </h1>
-      {description ? <div className="mt-3 text-base leading-relaxed text-zinc-600">{description}</div> : null}
-    </div>
+    <AcademyBanner art={art}>
+      <div className="bs-eyebrow">
+        <span />
+        {eyebrow}
+      </div>
+      <h1>{title}</h1>
+      <div className="bs-lead">{description}</div>
+      {children}
+    </AcademyBanner>
   )
 }

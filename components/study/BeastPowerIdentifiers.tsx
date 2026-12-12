@@ -60,7 +60,7 @@ export function BeastPowerIdentifiers({
               <article
                 className={`flex h-full flex-col rounded-xl border px-4 py-4 shadow-sm transition-[box-shadow,border-color] ${
                   emphasized
-                    ? 'border-blue-700/30 bg-blue-50/50 ring-2 ring-blue-600/12 ring-offset-2 ring-offset-stone-50'
+                    ? 'border-pine-700/30 bg-pine-50/50 ring-2 ring-pine-600/12 ring-offset-2 ring-offset-stone-50'
                     : 'border-zinc-200/90 bg-white/90 ring-1 ring-zinc-950/[0.03]'
                 }`}
               >
@@ -71,7 +71,7 @@ export function BeastPowerIdentifiers({
                   {index + 1}
                 </span>
                 {item.reference ? (
-                  <p className="mt-2 text-[10px] font-semibold uppercase tracking-wide text-blue-900/70">
+                  <p className="mt-2 text-[10px] font-semibold uppercase tracking-wide text-pine-900/70">
                     {item.reference}
                   </p>
                 ) : null}

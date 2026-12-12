@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { PathHubCard } from '@/components/paths/PathHubCard'
-import { PageIntro } from '@/components/site/PageIntro'
+import { AcademyBanner } from '@/components/explore/AcademyBanner'
 import { CatalogSourceNotice } from '@/components/site/CatalogSourceNotice'
 import { loadCatalog, shouldShowCatalogFallbackNotice } from '@/lib/catalog/load-catalog'
 import { getVisibleStudyTrackHubCards } from '@/lib/study-tracks'
@@ -11,23 +11,25 @@ export default async function PathsHubPage() {
 
   return (
     <div className="flex flex-col overflow-x-hidden min-h-[calc(100dvh-4rem)] md:min-h-0">
-      <section className="border-b border-zinc-200/80 bg-stone-50 pb-6 pt-14 md:pb-8 md:pt-16">
-        <div className="container-shell">
-          <PageIntro
-            eyebrow="STUDY TRACKS"
-            title="Choose your study track."
-            description="Start with Foundations, explore Hard Questions about God answered through Scripture, or go deeper with Advanced Scripture-to-Scripture lessons."
-          />
-          {shouldShowCatalogFallbackNotice(catalog) ? (
-            <div className="mt-4 max-w-xl">
-              <CatalogSourceNotice source={catalog.source} />
-            </div>
-          ) : null}
+      <AcademyBanner art="history">
+        <div className="bs-eyebrow">
+          <span />
+          Study tracks
         </div>
-      </section>
+        <h1>Choose your path</h1>
+        <p className="bs-lead">
+          Start with Foundations, work through Hard Questions or compare passages in Advanced
+          Studies.
+        </p>
+        {shouldShowCatalogFallbackNotice(catalog) ? (
+          <div className="mt-4 max-w-xl">
+            <CatalogSourceNotice source={catalog.source} />
+          </div>
+        ) : null}
+      </AcademyBanner>
 
       <div className="pt-6 pb-8 md:pt-8 md:pb-10">
-        <div className="container-shell min-w-0">
+        <div className="bs-wrap min-w-0">
           {visibleCards.length === 0 ? (
             <div className="mx-auto max-w-lg rounded-xl border border-zinc-200/90 bg-white px-6 py-12 text-center shadow-sm ring-1 ring-zinc-950/[0.03]">
               <p className="text-sm font-medium text-zinc-900">No studies available yet</p>
@@ -36,7 +38,7 @@ export default async function PathsHubPage() {
               </p>
               <Link
                 href="/study-library"
-                className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-blue-800 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-900"
+                className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-pine-800 px-4 py-2.5 text-sm font-medium text-white hover:bg-pine-900"
               >
                 Browse Study Library
               </Link>
@@ -52,7 +54,7 @@ export default async function PathsHubPage() {
                 Not sure where to begin?{' '}
                 <Link
                   href="/paths/foundations"
-                  className="font-medium text-blue-800 underline-offset-2 hover:text-blue-900 hover:underline"
+                  className="font-medium text-pine-800 underline-offset-2 hover:text-pine-900 hover:underline"
                 >
                   Start with Foundations
                 </Link>

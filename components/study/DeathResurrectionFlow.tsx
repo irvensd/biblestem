@@ -68,7 +68,7 @@ export function DeathResurrectionFlow({
               <article
                 className={`flex h-full flex-col rounded-xl border px-4 py-3.5 shadow-sm transition-[box-shadow,border-color] sm:min-h-[10.5rem] ${
                   emphasized
-                    ? 'border-blue-800/40 bg-blue-50/35 ring-2 ring-blue-800/25 ring-offset-2 ring-offset-stone-50'
+                    ? 'border-pine-800/40 bg-pine-50/35 ring-2 ring-pine-800/25 ring-offset-2 ring-offset-stone-50'
                     : 'border-zinc-200/90 bg-white/90 ring-1 ring-zinc-950/[0.03]'
                 }`}
               >
@@ -76,7 +76,7 @@ export function DeathResurrectionFlow({
                   <span
                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold tabular-nums ${
                       emphasized
-                        ? 'bg-blue-800 text-white'
+                        ? 'bg-pine-800 text-white'
                         : 'bg-zinc-100 text-zinc-600 ring-1 ring-zinc-200/90'
                     }`}
                     aria-hidden

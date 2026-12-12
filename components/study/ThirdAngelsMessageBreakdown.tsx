@@ -25,11 +25,11 @@ function clampHighlightSet(indices: readonly number[] | undefined, len: number):
 }
 
 const accentBar = [
-  'bg-blue-700/80',
-  'bg-blue-600/70',
-  'bg-blue-700/75',
-  'bg-blue-600/65',
-  'bg-blue-800/70',
+  'bg-pine-700/80',
+  'bg-pine-600/70',
+  'bg-pine-700/75',
+  'bg-pine-600/65',
+  'bg-pine-800/70',
 ]
 
 /** Five-part structure of Revelation 14:9-12 (third angel's message). */
@@ -79,7 +79,7 @@ export function ThirdAngelsMessageBreakdown({
               <article
                 className={`relative overflow-hidden rounded-xl border shadow-sm transition-[box-shadow,border-color] ${
                   emphasized
-                    ? 'border-blue-700/35 bg-blue-50/50 ring-2 ring-blue-700/15 ring-offset-2 ring-offset-stone-50'
+                    ? 'border-pine-700/35 bg-pine-50/50 ring-2 ring-pine-700/15 ring-offset-2 ring-offset-stone-50'
                     : 'border-zinc-200/90 bg-white/90 ring-1 ring-zinc-950/[0.03]'
                 }`}
               >
@@ -92,7 +92,7 @@ export function ThirdAngelsMessageBreakdown({
                     <span
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold tabular-nums ${
                         emphasized
-                          ? 'bg-blue-800 text-white'
+                          ? 'bg-pine-800 text-white'
                           : 'bg-stone-100 text-zinc-700 ring-1 ring-zinc-200/80'
                       }`}
                       aria-hidden

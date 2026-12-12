@@ -50,7 +50,7 @@ function renderQuoteWithInsights(quote: string, insights: WordInsight[]) {
 }
 
 function ScriptureQuoteShell({ children }: { children: ReactNode }) {
-  return <div className="border-l-2 border-zinc-200/80 pl-5 md:pl-6">{children}</div>
+  return <div className="study-quote">{children}</div>
 }
 
 /** Bridge paragraphs use the same `LessonTextRenderer` pipeline as `ContentBlockRenderer` paragraph blocks. */
@@ -97,7 +97,7 @@ export function ScriptureBlock({
     secondary && secondary.quote.trim() ? (
       <>
         <div className="my-12 border-t border-zinc-200/70" aria-hidden />
-        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-400 [font-variant:small-caps]">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-pine-800 [font-variant:small-caps]">
           {secondary.reference}
         </p>
         <ScriptureQuoteShell>
@@ -111,7 +111,7 @@ export function ScriptureBlock({
   const hint =
     quoteInsights.length > 0 ? (
       <p className="mt-10 text-xs text-zinc-500">
-        Tap a <span className="font-medium text-blue-900 underline decoration-blue-300/80">highlighted</span>{' '}
+        Tap a <span className="font-medium text-pine-900 underline decoration-pine-300/80">highlighted</span>{' '}
         word for a brief Greek/Hebrew note.
       </p>
     ) : null
@@ -119,7 +119,7 @@ export function ScriptureBlock({
   return (
     <>
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-400 [font-variant:small-caps]">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-pine-800 [font-variant:small-caps]">
           {reference}
         </p>
         <button

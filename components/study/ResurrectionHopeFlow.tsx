@@ -67,13 +67,13 @@ export function ResurrectionHopeFlow({
               <article
                 className={`flex h-full flex-col rounded-xl border px-4 py-4 shadow-sm transition-[box-shadow,border-color] ${
                   emphasized
-                    ? 'border-blue-700/35 bg-blue-50/50 ring-2 ring-blue-700/15 ring-offset-2 ring-offset-stone-50'
+                    ? 'border-pine-700/35 bg-pine-50/50 ring-2 ring-pine-700/15 ring-offset-2 ring-offset-stone-50'
                     : 'border-zinc-200/90 bg-white/90 ring-1 ring-zinc-950/[0.03]'
                 }`}
               >
                 <span
                   className={`inline-flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold tabular-nums ${
-                    emphasized ? 'bg-blue-800 text-white' : 'bg-stone-100 text-zinc-700 ring-1 ring-zinc-200/80'
+                    emphasized ? 'bg-pine-800 text-white' : 'bg-stone-100 text-zinc-700 ring-1 ring-zinc-200/80'
                   }`}
                   aria-hidden
                 >

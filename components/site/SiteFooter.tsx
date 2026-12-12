@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Wordmark } from '@/components/explore/Icon'
 import Link from 'next/link'
 import { ContactEmailLink } from '@/components/site/ContactEmailLink'
 import { SiteFooterProductLinks } from '@/components/site/SiteFooterProductLinks'
@@ -7,41 +7,40 @@ import { REPORT_ISSUE_LINK_CLASSNAME, supportReportHref } from '@/lib/support/re
 const ministryLinks = [
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
-  { href: BIBLESTEM_THREADS_URL, label: 'BibleStem Threads', external: true },
+  ...(BIBLESTEM_THREADS_URL
+    ? [{ href: BIBLESTEM_THREADS_URL, label: 'BibleStem Threads', external: true }]
+    : []),
   { href: '/donate', label: 'Donate' },
-  { href: '/privacy', label: 'Privacy' },
-  { href: '/terms', label: 'Terms' },
 ]
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-zinc-200 bg-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 sm:py-16 md:grid-cols-3 md:px-8 lg:px-10">
+    <footer className="bs-footer">
+      <div className="bs-wrap bs-footer-grid">
         <div>
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 rounded-sm outline-none ring-offset-2 focus-visible:ring-2 focus-visible:ring-blue-800"
+            className="inline-flex items-center gap-2.5 rounded-sm outline-none ring-offset-2 focus-visible:ring-2 focus-visible:ring-pine-800"
           >
-            <Image
-              src="/logo.png"
-              alt=""
-              width={96}
-              height={96}
-              className="biblestem-logo-img h-11 w-11 shrink-0"
-            />
-            <span className="text-base font-semibold text-zinc-900">BibleStem</span>
+            <Wordmark />
           </Link>
           <p className="mt-3 max-w-sm text-sm leading-6 text-zinc-600">
-            Structured studies for deep, Scripture-first learning. A free account is required to read lessons. There is no paid tier.
+            Explore Scripture through guided studies, interactive exhibits, and historical sources.
+            All studies are free with an account.
           </p>
         </div>
         <div>
-          <p className="text-sm font-medium text-zinc-900">Product</p>
+          <h2>Learn</h2>
           <SiteFooterProductLinks />
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-zinc-400">Help</p>
+        </div>
+        <div>
+          <h2>Help</h2>
           <ul className="mt-2 space-y-2">
             <li>
-              <Link href={supportReportHref({ type: 'bug' })} className={REPORT_ISSUE_LINK_CLASSNAME}>
+              <Link
+                href={supportReportHref({ type: 'bug' })}
+                className={REPORT_ISSUE_LINK_CLASSNAME}
+              >
                 Report an issue
               </Link>
             </li>
@@ -60,7 +59,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <p className="text-sm font-medium text-zinc-900">Ministry</p>
+          <h2>Ministry</h2>
           <ul className="mt-3 space-y-2">
             {ministryLinks.map((link) => (
               <li key={link.href}>
@@ -84,7 +83,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-zinc-200">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-6 py-5 text-sm text-zinc-500 md:px-8 lg:px-10">
+        <div className="bs-wrap flex flex-wrap items-center gap-x-4 gap-y-2 py-5 text-sm">
           <span>© {new Date().getFullYear()} BibleStem. Deep Bible study made simple.</span>
           <Link href="/privacy" className="hover:text-zinc-900">
             Privacy

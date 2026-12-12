@@ -30,12 +30,13 @@ export const AUTH_REQUIRES_SUPABASE_MESSAGE =
 export type DemoUser = { id?: string; email: string; firstName?: string }
 
 export type AuthActionResult = { ok: true } | { ok: false; message: string }
+type RegistrationResult = AuthActionResult | { ok: true; confirmationRequired: true }
 
 type DemoAuthContextValue = {
   user: DemoUser | null
   isReady: boolean
   login: (email: string, password: string) => Promise<AuthActionResult>
-  register: (email: string, password: string, fullName: string) => Promise<AuthActionResult>
+  register: (email: string, password: string, fullName: string) => Promise<RegistrationResult>
   logout: (options?: { navigateTo?: string }) => Promise<void>
   /** Persist a new first name (Supabase `profiles.display_name` when configured, otherwise local profile). */
   updateFirstName: (firstName: string) => Promise<AuthActionResult>
@@ -182,7 +183,7 @@ export function DemoAuthProvider({ children }: { children: ReactNode }) {
     return { ok: true }
   }, [])
 
-  const register = useCallback(async (email: string, password: string, fullName: string): Promise<AuthActionResult> => {
+  const register = useCallback(async (email: string, password: string, fullName: string): Promise<RegistrationResult> => {
     if (!isSupabaseConfigured()) {
       return { ok: false, message: AUTH_REQUIRES_SUPABASE_MESSAGE }
     }
@@ -204,11 +205,7 @@ export function DemoAuthProvider({ children }: { children: ReactNode }) {
       return { ok: true }
     }
     if (data.user) {
-      return {
-        ok: false,
-        message:
-          'Check your email to confirm your account. After confirming, return here and sign in. (You can disable email confirmation in Supabase → Authentication for local testing.)',
-      }
+      return { ok: true, confirmationRequired: true }
     }
     return { ok: false, message: 'Could not complete sign-up. Try again or sign in if you already have an account.' }
   }, [])

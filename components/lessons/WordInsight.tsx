@@ -116,7 +116,7 @@ export function WordInsight({
                   onClick={() => selectTab(id)}
                   className={`min-h-11 rounded-md border px-3 py-2 text-sm font-medium motion-reduce:transition-none ${READER_FOCUS_RING} ${
                     selected
-                      ? 'border-blue-800 bg-blue-800 text-white'
+                      ? 'border-pine-800 bg-pine-800 text-white'
                       : 'border-zinc-200/90 bg-stone-50/80 text-zinc-900 hover:bg-zinc-50'
                   }`}
                 >

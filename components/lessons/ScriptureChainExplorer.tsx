@@ -66,7 +66,7 @@ export function ScriptureChainExplorer({ references }: ScriptureChainExplorerPro
         aria-label="Scripture chain progress"
       >
         <div
-          className="h-full bg-blue-800 motion-reduce:transition-none"
+          className="h-full bg-pine-800 motion-reduce:transition-none"
           style={{ width: `${((index + 1) / list.length) * 100}%` }}
         />
       </div>
@@ -87,7 +87,7 @@ export function ScriptureChainExplorer({ references }: ScriptureChainExplorerPro
                   onClick={() => moveTo(itemIndex)}
                   className={`max-w-full rounded-md border px-2.5 py-1.5 text-left text-sm font-medium break-words ${READER_FOCUS_RING} ${
                     active
-                      ? 'border-blue-800 bg-blue-800 text-white'
+                      ? 'border-pine-800 bg-pine-800 text-white'
                       : 'border-zinc-200/90 bg-stone-50/80 text-zinc-900 hover:bg-zinc-50'
                   }`}
                 >

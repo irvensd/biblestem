@@ -36,7 +36,7 @@ function toneClasses(tone: SweetBitterPatternStageData['tone'], emphasized: bool
       : 'border-slate-300/80 bg-slate-50/60'
   }
   return emphasized
-    ? 'border-blue-700/30 bg-blue-50/50 ring-2 ring-blue-600/15'
+    ? 'border-pine-700/30 bg-pine-50/50 ring-2 ring-pine-600/15'
     : 'border-zinc-200/90 bg-white/90'
 }
 

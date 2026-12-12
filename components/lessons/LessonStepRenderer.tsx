@@ -1,7 +1,12 @@
+import dynamic from 'next/dynamic'
 import type { LessonStep } from '@/lib/lesson-steps'
 import { ContentBlockRenderer, type ReflectionNotesContext } from '@/components/lessons/ContentBlockRenderer'
 import { ReflectionNotes } from '@/components/lessons/ReflectionNotes'
 import { normalizeLessonStep } from '@/lib/lessons/normalizeLessonStep'
+
+const LessonDiscovery = dynamic(() =>
+  import('@/components/explore/LessonDiscovery').then((m) => m.LessonDiscovery),
+)
 
 export interface LessonNoteContext {
   studySlug: string
@@ -93,6 +98,10 @@ export function LessonStepRenderer({
       <div className="mt-6 md:mt-7">
         <ContentBlockRenderer blocks={normalized.blocks} reflectionContext={reflectionContext} />
       </div>
+      {(step.type === 'scripture' || (step.type === 'db_section' && step.sectionType === 'scripture')) &&
+        ['the-weight-of-sin', 'the-god-who-entered-pain'].includes(noteContext.lessonSlug) && (
+          <LessonDiscovery compare={noteContext.lessonSlug === 'the-weight-of-sin'} />
+        )}
       {alreadyShowsNotes ? null : (
         <details className="mt-10 border-t border-zinc-200/80 pt-6">
           <summary className="cursor-pointer text-sm font-medium text-zinc-800">Your notes</summary>

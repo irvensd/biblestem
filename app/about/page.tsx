@@ -61,7 +61,7 @@ const ecosystem = [
     title: 'BibleStem Threads',
     description:
       'Premium Scripture-inspired apparel that helps fund free Bible studies and carries faith-centered messages into everyday life.',
-    status: 'Live' as const,
+    status: BIBLESTEM_THREADS_URL ? 'Live' : 'Shop offline',
     href: BIBLESTEM_THREADS_URL,
     external: true,
   },
@@ -79,14 +79,14 @@ function SectionLabel({ children }: { children: ReactNode }) {
 }
 
 function ecosystemStatusClass(status: string): string {
-  if (status === 'Live') return 'text-blue-800/75'
+  if (status === 'Live') return 'text-pine-800/75'
   return 'text-zinc-400'
 }
 
 function CompactCard({ title, body }: { title: string; body: string }) {
   return (
     <div className="rounded-xl border border-zinc-200/90 bg-white p-5 shadow-sm ring-1 ring-zinc-950/[0.03]">
-      <div className="mb-2.5 h-1 w-10 rounded-full bg-blue-800/50" />
+      <div className="mb-2.5 h-1 w-10 rounded-full bg-[#b28c4c]" />
       <h3 className="text-base font-semibold tracking-tight text-zinc-900">{title}</h3>
       <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">{body}</p>
     </div>
@@ -95,16 +95,13 @@ function CompactCard({ title, body }: { title: string; body: string }) {
 
 export default function AboutPage() {
   return (
-    <>
-      <section className="border-b border-zinc-200/80 bg-stone-50 pb-6 pt-14 md:pb-8 md:pt-16">
-        <div className="container-shell">
-          <PageIntro
-            eyebrow="About"
-            title="About BibleStem"
-            description="BibleStem helps people study Scripture with clarity, context, and reflection through guided Bible studies, Scripture Threads, word insights, and simple learning paths."
-          />
-        </div>
-      </section>
+    <div className="academy bs-info">
+      <PageIntro
+        art="investigations"
+        eyebrow="Our ministry"
+        title="About BibleStem"
+        description="BibleStem helps people study Scripture with clarity, context, and reflection through guided Bible studies, Scripture Threads, word insights, and simple learning paths."
+      />
 
       <div className="overflow-x-hidden pt-8 pb-10 md:pt-10 md:pb-12">
         <div className="container-shell">
@@ -158,7 +155,7 @@ export default function AboutPage() {
                 const inner = (
                   <>
                     <div className="flex items-start justify-between gap-3">
-                      <div className="mb-1 h-1 w-10 rounded-full bg-blue-800/50" />
+                      <div className="mb-1 h-1 w-10 rounded-full bg-[#b28c4c]" />
                       <span
                         className={`shrink-0 text-[11px] font-medium uppercase tracking-wide ${ecosystemStatusClass(item.status)}`}
                       >
@@ -229,7 +226,7 @@ export default function AboutPage() {
                 <ContactEmailLink
                   showAddress
                   subject="BibleStem inquiry"
-                  className="font-medium text-blue-800 underline decoration-blue-800/30 underline-offset-[3px] hover:text-blue-900"
+                  className="font-medium text-pine-800 underline decoration-pine-800/30 underline-offset-[3px] hover:text-pine-900"
                 />
                 .
               </p>
@@ -263,6 +260,6 @@ export default function AboutPage() {
           </section>
         </div>
       </div>
-    </>
+    </div>
   )
 }

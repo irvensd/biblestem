@@ -1,7 +1,7 @@
 import { StudyCard } from '@/components/study/StudyCard'
 import { CatalogSourceNotice } from '@/components/site/CatalogSourceNotice'
 import { PageHeader } from '@/components/site/PageHeader'
-import { PageIntro } from '@/components/site/PageIntro'
+import { AcademyBanner } from '@/components/explore/AcademyBanner'
 import { Button } from '@/components/ui/Button'
 import type { CatalogSource } from '@/lib/catalog/load-catalog'
 import type { StudyPath, StudySeries } from '@/lib/types/product'
@@ -41,34 +41,40 @@ export function StudyLevelBrowseLayout({
   emptyMessage,
 }: StudyLevelBrowseLayoutProps) {
   return (
-    <>
-      <section className="border-b border-zinc-200/80 bg-stone-50 pb-14 pt-16 md:pb-16 md:pt-20">
-        <div className="container-shell">
-          <PageHeader
-            items={[
-              { label: breadcrumbParent.label, href: breadcrumbParent.href },
-              { label: breadcrumbLabel },
-            ]}
-          />
-          <PageIntro eyebrow={eyebrow} title={title} description={description} />
-          {showCatalogFallback ? (
-            <div className="mt-4 max-w-xl">
-              <CatalogSourceNotice source={catalogSource} />
-            </div>
-          ) : null}
-        </div>
-      </section>
+    <div className="academy bs-studies">
+      <AcademyBanner art="manuscripts">
+        <PageHeader
+          items={[
+            { label: breadcrumbParent.label, href: breadcrumbParent.href },
+            { label: breadcrumbLabel },
+          ]}
+        />
+        {title !== eyebrow && (
+          <div className="bs-eyebrow">
+            <span />
+            {eyebrow}
+          </div>
+        )}
+        <h1>{title}</h1>
+        <p className="bs-lead">{description}</p>
+        {showCatalogFallback ? (
+          <div className="mt-4 max-w-xl">
+            <CatalogSourceNotice source={catalogSource} />
+          </div>
+        ) : null}
+      </AcademyBanner>
 
-      <div className="section-space container-shell">
+      <div className="bs-wrap bs-section">
         {feature ? (
           <div className="mx-auto max-w-3xl rounded-xl border border-zinc-200/90 bg-white p-5 shadow-sm ring-1 ring-zinc-950/[0.03] sm:p-6">
-            <h2 className="text-base font-semibold tracking-tight text-zinc-900">{feature.title}</h2>
+            <h2 className="text-base font-semibold tracking-tight text-zinc-900">
+              {feature.title}
+            </h2>
             <p className="mt-2 text-sm leading-relaxed text-zinc-600">{feature.text}</p>
             {feature.buttonHref && feature.buttonLabel ? (
-                                          <div className="mt-5">
+              <div className="mt-5">
                 <Button href={feature.buttonHref}>{feature.buttonLabel}</Button>
               </div>
-
             ) : null}
           </div>
         ) : null}
@@ -85,6 +91,6 @@ export function StudyLevelBrowseLayout({
           </div>
         )}
       </div>
-    </>
+    </div>
   )
 }

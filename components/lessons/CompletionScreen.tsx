@@ -79,7 +79,7 @@ export function CompletionScreen({
         </div>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-zinc-200/80">
           <div
-            className="h-full rounded-full bg-blue-800/80 transition-[width]"
+            className="h-full rounded-full bg-pine-800/80 transition-[width]"
             style={{ width: `${Math.min(100, studyProgressPercent)}%` }}
           />
         </div>
@@ -239,7 +239,7 @@ export function CompletionScreen({
           </div>
           <Link
             href={`/study-library/${seriesSlug}`}
-            className={`mt-5 inline-block text-sm font-medium text-blue-800 hover:text-blue-900 ${READER_FOCUS_RING} rounded-sm`}
+            className={`mt-5 inline-block text-sm font-medium text-pine-800 hover:text-pine-900 ${READER_FOCUS_RING} rounded-sm`}
           >
             See lesson list →
           </Link>

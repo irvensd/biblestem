@@ -4,6 +4,7 @@ import { useEffect, useMemo } from 'react'
 import Link from 'next/link'
 import { CatalogSourceNotice } from '@/components/site/CatalogSourceNotice'
 import { Button } from '@/components/ui/Button'
+import { StudySummaryCard } from '@/components/studies/StudySummaryCard'
 import { StudyOverviewHero } from '@/components/studies/StudyOverviewHero'
 import { WhatYouWillLearn } from '@/components/studies/WhatYouWillLearn'
 import { LessonList } from '@/components/studies/LessonList'
@@ -17,7 +18,6 @@ import {
   allLessonsCompleted,
   computeSeriesProgressPercent,
   getPrimaryAction,
-  lessonOverviewStatus,
   primaryCtaHref,
   primaryCtaLabel,
 } from '@/lib/studies/progress'
@@ -98,14 +98,12 @@ export function StudyOverviewShell({
     [overview, progress],
   )
 
-  const getStatus = (slug: string) => lessonOverviewStatus(overview.seriesSlug, slug, progress)
-
   const progressAccountHint = useMemo(() => {
     if (!isReady) return null
     if (user?.id) {
       return (
         <p className="text-sm text-zinc-500">
-          You&apos;re signed in. Lesson progress updates your account when you study while logged in.
+          Your progress saves to your account.
         </p>
       )
     }
@@ -120,7 +118,7 @@ export function StudyOverviewShell({
       <p className="text-sm text-zinc-500">
         <Link
           href="/sign-in"
-          className="font-medium text-blue-800 underline-offset-2 hover:text-blue-900 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800"
+          className="font-medium text-pine-800 underline-offset-2 hover:text-pine-900 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine-800"
         >
           Sign in
         </Link>{' '}
@@ -130,7 +128,7 @@ export function StudyOverviewShell({
   }, [isReady, user])
 
   return (
-    <>
+    <div className="academy bs-studies study-overview">
       {showCatalogFallback ? (
         <div className="border-b border-amber-200/50 bg-amber-50/40">
           <div className="container-shell py-2.5">
@@ -142,12 +140,12 @@ export function StudyOverviewShell({
       ) : null}
 
       <nav aria-label="Breadcrumb" className="border-b border-zinc-200/80 bg-stone-50">
-        <div className="container-shell max-w-5xl py-3 text-sm text-zinc-600">
+        <div className="bs-wrap py-3 text-sm text-zinc-600">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <li>
               <Link
                 href="/study-library"
-                className="font-medium text-blue-800 hover:text-blue-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800"
+                className="font-medium text-pine-800 hover:text-pine-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine-800"
               >
                 Study Library
               </Link>
@@ -165,7 +163,9 @@ export function StudyOverviewShell({
           <div className="container-shell max-w-5xl py-8">
             <div className="space-y-6">
               <div className="rounded-xl border border-zinc-200/90 bg-stone-50/80 p-6 ring-1 ring-zinc-950/[0.03] md:p-8">
-                <h2 className="text-lg font-semibold tracking-tight text-zinc-900">Study complete</h2>
+                <h2 className="text-lg font-semibold tracking-tight text-zinc-900">
+                  Study complete
+                </h2>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-600">
                   You have completed {overview.title}.
                 </p>
@@ -181,8 +181,12 @@ export function StudyOverviewShell({
 
               {studySeries && studyScriptureThreads.length > 0 ? (
                 <div className="min-w-0 rounded-xl border border-zinc-200/90 bg-stone-50/80 p-4 ring-1 ring-zinc-950/[0.03] sm:p-6 md:p-8">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-400">SCRIPTURE THREAD</p>
-                  <h3 className="mt-2 text-lg font-semibold tracking-tight text-zinc-900">Connections you studied</h3>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-400">
+                    SCRIPTURE THREAD
+                  </p>
+                  <h3 className="mt-2 text-lg font-semibold tracking-tight text-zinc-900">
+                    Connections you studied
+                  </h3>
                   {studyScriptureThreads.length > 5 ? (
                     <p className="mt-3 text-sm leading-relaxed text-zinc-600">
                       You studied {studyScriptureThreads.length} Scripture threads in this study.
@@ -207,6 +211,7 @@ export function StudyOverviewShell({
       ) : null}
 
       <StudyOverviewHero
+        slug={overview.seriesSlug}
         studyTitle={overview.title}
         subtitle={overview.subtitle}
         level={overview.level}
@@ -214,52 +219,49 @@ export function StudyOverviewShell({
         pathSlug={overview.pathSlug}
         durationSummary={overview.durationSummary}
         lessonCount={overview.lessonCount}
-        estimatedMinutes={overview.estimatedMinutes}
         primaryCtaHref={heroHref}
         primaryCtaLabel={heroLabel}
-        progressPercent={progressPercent}
-        currentLessonTitle={currentLessonTitle}
-        seriesComplete={seriesComplete}
         progressAccountHint={progressAccountHint}
       />
-
-      <div className="bg-[#fafaf9] pb-16 pt-12 md:pb-20 md:pt-14">
-        <div className="container-shell max-w-3xl space-y-14 md:space-y-16">
-          <section>
-            <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">About this study</h2>
-            <p className="mt-4 text-base leading-[1.75] text-zinc-700">{overview.longDescription}</p>
-            <p className="mt-4 text-sm text-zinc-500">
-              For: readers who want a calm, Scripture-first pace. Take it as slowly as you need.
-            </p>
-          </section>
-
-          <WhatYouWillLearn items={overview.whatYouWillLearn} />
-
-          <section id="lessons" className="scroll-mt-8">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">
-              Lessons in this study
-            </h2>
-            <div className="mt-6">
-              <LessonList studySlug={overview.seriesSlug} lessons={overview.lessons} getStatus={getStatus} />
-            </div>
-            <p className="mt-8 text-center sm:text-left">
-              <Link
-                href={supportReportHref({
-                  type: 'content-correction',
-                  study: overview.seriesSlug,
-                })}
-                className={REPORT_ISSUE_LINK_CLASSNAME}
-              >
-                Report an issue with this study
-              </Link>
-            </p>
-          </section>
+      <div className="bs-wrap bs-section">
+        <div className="study-overview-grid">
+          <div className="space-y-9">
+            <section id="lessons" className="scroll-mt-28">
+              <h2>Lessons in this study</h2>
+              <div className="mt-5">
+                <LessonList
+                  studySlug={overview.seriesSlug}
+                  lessons={overview.lessons}
+                  progress={progress}
+                />
+              </div>
+            </section>
+            <section className="bs-pane">
+              <h2>About this study</h2>
+              <p>{overview.longDescription}</p>
+              <WhatYouWillLearn items={overview.whatYouWillLearn} />
+            </section>
+            <Link
+              href={supportReportHref({ type: 'content-correction', study: overview.seriesSlug })}
+              className={REPORT_ISSUE_LINK_CLASSNAME}
+            >
+              Report an issue with this study
+            </Link>
+          </div>
+          <StudySummaryCard
+            lessonCount={overview.lessonCount}
+            estimatedMinutes={overview.estimatedMinutes}
+            level={overview.level}
+            pathLabel={overview.pathLabel}
+            progressPercent={progressPercent}
+            currentLessonTitle={currentLessonTitle}
+            seriesComplete={seriesComplete}
+          />
         </div>
-
-        <div className="container-shell mt-16 max-w-5xl md:mt-20">
+        <div className="mt-12">
           <RelatedStudies studies={relatedStudies} paths={studyPaths} />
         </div>
       </div>
-    </>
+    </div>
   )
 }

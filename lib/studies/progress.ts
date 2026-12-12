@@ -59,7 +59,9 @@ export function getContinueLessonSlug(
     const match = ordered.find((l) => l.slug === p.lastLesson!.lessonSlug)
     if (match && !p.completedKeys.includes(lessonKey(seriesSlug, match.slug))) return match.slug
   }
-  const firstIncomplete = ordered.find((l) => !p.completedKeys.includes(lessonKey(seriesSlug, l.slug)))
+  const firstIncomplete = ordered.find(
+    (l) => !p.completedKeys.includes(lessonKey(seriesSlug, l.slug)),
+  )
   return firstIncomplete?.slug ?? ordered[0]!.slug
 }
 
@@ -90,10 +92,28 @@ export function primaryCtaHref(
 ): string {
   const ordered = [...lessons].sort((a, b) => a.lessonNumber - b.lessonNumber)
   if (ordered.length === 0) return `/study-library/${seriesSlug}`
-  if (action === 'start') return `/study-library/${seriesSlug}/lesson/${ordered[0]!.slug}`
-  if (action === 'continue')
-    return `/study-library/${seriesSlug}/lesson/${getContinueLessonSlug(seriesSlug, lessons, p)}`
+  if (action === 'continue') {
+    return lessonOverviewHref(seriesSlug, getContinueLessonSlug(seriesSlug, lessons, p), p)
+  }
   return `/study-library/${seriesSlug}/lesson/${ordered[0]!.slug}`
+}
+
+export function lessonOverviewHref(
+  seriesSlug: string,
+  lessonSlug: string,
+  p: LocalDashboardProgress,
+): string {
+  const href = `/study-library/${seriesSlug}/lesson/${lessonSlug}`
+  const last = p.lastLesson
+  if (!last || lessonOverviewStatus(seriesSlug, lessonSlug, p) !== 'in_progress') return href
+  if (
+    !Number.isSafeInteger(last.stepIndex) ||
+    !Number.isSafeInteger(last.totalSteps) ||
+    last.totalSteps < 1
+  )
+    return href
+  const step = Math.max(0, Math.min(last.stepIndex, last.totalSteps - 1))
+  return href + '?step=' + step
 }
 
 export function primaryCtaLabel(action: PrimaryAction): string {

@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useDemoAuth } from '@/components/auth/DemoAuthProvider'
-import { Button } from '@/components/ui/Button'
+import { GuestActions } from '@/components/site/GuestActions'
 import { isSiteNavActive, useSiteNavLinks, type SiteNavLink } from '@/hooks/useSiteNavLinks'
 import { dashboardDisplayName } from '@/lib/dashboard-mock-data'
 
@@ -81,14 +81,14 @@ export function MobileNavDrawer() {
   }, [open])
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="mobile-nav-panel"
         aria-label={open ? 'Close menu' : 'Open menu'}
-        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-zinc-100/75 text-zinc-800 transition-colors hover:bg-zinc-200/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 focus-visible:ring-offset-2"
+        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-pine-50 text-pine-800 transition-colors hover:bg-pine-200/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine-800 focus-visible:ring-offset-2"
       >
         {open ? <IconClose className="shrink-0" /> : <IconMenu className="shrink-0" />}
       </button>
@@ -99,20 +99,20 @@ export function MobileNavDrawer() {
               <button
                 type="button"
                 style={{ top: MOBILE_SITE_HEADER_SHELL_TOP }}
-                className="fixed inset-x-0 bottom-0 z-[90] bg-zinc-950/40"
+                className="fixed inset-x-0 bottom-0 z-[90] bg-pine-950/40"
                 aria-label="Close menu"
                 onClick={() => setOpen(false)}
               />
               <div
                 id="mobile-nav-panel"
                 style={{ top: MOBILE_SITE_HEADER_SHELL_TOP }}
-                className="fixed left-0 right-0 z-[95] max-h-[min(70vh,calc(100dvh-4rem-env(safe-area-inset-top)))] overflow-y-auto border-b border-zinc-200/90 bg-stone-50 px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-lg"
+                className="fixed left-0 right-0 z-[95] max-h-[min(70vh,calc(100dvh-4rem-env(safe-area-inset-top)))] overflow-y-auto border-b border-pine-200/90 bg-[#fffefa] px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-lg"
               >
                 <nav aria-label="Primary mobile" className="flex flex-col gap-1">
                   {drawerLinks.map((link) => {
                     const active = !link.external && isSiteNavActive(pathname, link.href)
                     const base =
-                      'block min-h-[44px] rounded-xl px-4 py-3 text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-50'
+                      'block min-h-[44px] rounded-xl px-4 py-3 text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine-800 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-50'
 
                     if (link.external) {
                       return (
@@ -123,7 +123,7 @@ export function MobileNavDrawer() {
                           rel="noopener noreferrer"
                           title="BibleStem Threads apparel shop"
                           onClick={() => setOpen(false)}
-                          className={`${base} text-zinc-800 hover:bg-zinc-100`}
+                          className={`${base} text-pine-800 hover:bg-pine-100`}
                         >
                           {link.label}
                         </a>
@@ -139,8 +139,8 @@ export function MobileNavDrawer() {
                           aria-current={active ? 'page' : undefined}
                           className={`${base} border text-center font-semibold ${
                             active
-                              ? 'border-blue-900 bg-blue-900 text-white hover:bg-blue-950'
-                              : 'border-blue-800/40 bg-blue-800/[0.07] text-blue-950 hover:bg-blue-800/12'
+                              ? 'border-pine-900 bg-pine-900 text-white hover:bg-pine-950'
+                              : 'border-pine-800/40 bg-pine-800/[0.07] text-pine-950 hover:bg-pine-800/12'
                           }`}
                         >
                           {link.label}
@@ -154,7 +154,7 @@ export function MobileNavDrawer() {
                         href={link.href}
                         onClick={() => setOpen(false)}
                         aria-current={active ? 'page' : undefined}
-                        className={`${base} ${active ? 'bg-zinc-200/90 text-zinc-950' : 'text-zinc-800 hover:bg-zinc-100'}`}
+                        className={`${base} ${active ? 'bg-pine-100 text-pine-950' : 'text-pine-800 hover:bg-pine-100'}`}
                       >
                         {link.label}
                       </Link>
@@ -162,10 +162,10 @@ export function MobileNavDrawer() {
                   })}
                 </nav>
                 {!isReady ? null : user ? (
-                  <div className="mt-4 border-t border-zinc-200/90 pt-4">
-                    <p className="px-4 pb-3 text-xs text-zinc-500">
+                  <div className="mt-4 border-t border-pine-200/90 pt-4">
+                    <p className="px-4 pb-3 text-xs text-pine-500">
                       Signed in as{' '}
-                      <span className="font-medium text-zinc-800">
+                      <span className="font-medium text-pine-800">
                         {dashboardDisplayName(user.email, user.firstName)}
                       </span>
                     </p>
@@ -177,28 +177,14 @@ export function MobileNavDrawer() {
                           setOpen(false)
                         })()
                       }}
-                      className="flex min-h-[44px] w-full items-center justify-center rounded-xl px-4 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-100"
+                      className="flex min-h-[44px] w-full items-center justify-center rounded-xl px-4 text-sm font-medium text-pine-800 transition-colors hover:bg-pine-100"
                     >
                       Sign out
                     </button>
                   </div>
                 ) : (
-                  <div className="mt-4 flex flex-col gap-2 border-t border-zinc-200/90 pt-4">
-                    <Button
-                      href="/sign-in"
-                      variant="secondary"
-                      className="min-h-[44px] w-full justify-center px-4 text-sm font-medium"
-                      onClick={() => setOpen(false)}
-                    >
-                      Sign in
-                    </Button>
-                    <Button
-                      href="/get-started"
-                      className="min-h-[44px] w-full justify-center px-4 text-sm font-medium"
-                      onClick={() => setOpen(false)}
-                    >
-                      Get started
-                    </Button>
+                  <div className="mt-4 flex flex-col gap-2 border-t border-pine-200/90 pt-4">
+                    <GuestActions onNavigate={() => setOpen(false)} />
                   </div>
                 )}
               </div>

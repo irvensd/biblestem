@@ -144,7 +144,7 @@ export function SupportRequestForm({
   if (success) {
     const body = (
       <>
-        <div className="mb-3 h-1 w-10 rounded-full bg-blue-800/50" aria-hidden />
+        <div className="mb-3 h-1 w-10 rounded-full bg-pine-800/50" aria-hidden />
         <p className="text-base font-medium text-zinc-900">Thanks. Your report was received.</p>
         <p className="mt-2 text-sm leading-relaxed text-zinc-600">{followUpHint}</p>
         {variant === 'embedded' && onDismiss ? (

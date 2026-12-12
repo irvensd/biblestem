@@ -1,5 +1,5 @@
+import { AccountPage } from '@/components/auth/AccountPage'
 import type { Metadata } from 'next'
-import { Suspense } from 'react'
 import { ResetPasswordForm } from '@/app/auth/reset/ResetPasswordForm'
 
 export const metadata: Metadata = {
@@ -10,8 +10,12 @@ export const metadata: Metadata = {
 
 export default function ResetPasswordPage() {
   return (
-    <Suspense fallback={null}>
+    <AccountPage
+      eyebrow="Account recovery"
+      title="New password"
+      description="Choose a new password for your BibleStem account."
+    >
       <ResetPasswordForm />
-    </Suspense>
+    </AccountPage>
   )
 }

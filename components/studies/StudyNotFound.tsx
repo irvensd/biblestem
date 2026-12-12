@@ -15,7 +15,7 @@ export function StudyNotFound() {
           <Button href="/study-library">Return to Study Library</Button>
         </div>
         <p className="mt-6 text-sm text-zinc-500">
-          <Link href="/" className="font-medium text-blue-800 hover:text-blue-900">
+          <Link href="/" className="font-medium text-pine-800 hover:text-pine-900">
             Home
           </Link>
         </p>

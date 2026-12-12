@@ -6,6 +6,7 @@ const dom = new JSDOM('<!doctype html><html><body><div id="root"></div></body></
   url: 'http://localhost/',
 })
 
+Object.defineProperty(globalThis, 'navigator', { value: dom.window.navigator, configurable: true })
 Object.assign(globalThis, {
   window: dom.window,
   document: dom.window.document,
@@ -13,7 +14,6 @@ Object.assign(globalThis, {
   HTMLButtonElement: dom.window.HTMLButtonElement,
   HTMLInputElement: dom.window.HTMLInputElement,
   HTMLTextAreaElement: dom.window.HTMLTextAreaElement,
-  navigator: dom.window.navigator,
   MessageChannel: dom.window.MessageChannel,
   IS_REACT_ACT_ENVIRONMENT: true,
 })

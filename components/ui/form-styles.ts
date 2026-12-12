@@ -1,6 +1,6 @@
 /** Shared field styles aligned with the BibleStem product UI (homepage). */
 export const inputClassName =
-  'w-full rounded-lg border border-zinc-300/90 bg-white px-3 py-2.5 text-sm text-zinc-900 outline-none ring-blue-200/80 transition-shadow placeholder:text-zinc-400 focus:border-zinc-300 focus:ring-2 focus:ring-offset-0'
+  'w-full rounded-lg border border-[#cdd4ca] bg-white px-3 py-2.5 text-base sm:text-sm text-pine-950 outline-none ring-pine-200/80 transition-shadow placeholder:text-zinc-500 focus:border-pine-800 focus:ring-2 focus:ring-offset-0'
 
 export const selectClassName =
-  'w-full appearance-none rounded-lg border border-zinc-300/90 bg-white px-3 py-2.5 pr-10 text-sm text-zinc-900 outline-none ring-blue-200/80 transition-[box-shadow,border-color] focus:border-zinc-300 focus:ring-2 focus:ring-offset-0 hover:border-zinc-400/90'
+  'w-full appearance-none rounded-lg border border-[#cdd4ca] bg-white px-3 py-2.5 pr-10 text-base sm:text-sm text-pine-950 outline-none ring-pine-200/80 transition-[box-shadow,border-color] focus:border-pine-800 focus:ring-2 focus:ring-offset-0 hover:border-zinc-400/90'

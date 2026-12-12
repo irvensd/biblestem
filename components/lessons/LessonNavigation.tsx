@@ -9,7 +9,7 @@ export type LessonNavigationProps = {
   continueDisabled?: boolean
 }
 
-const btnBase = `inline-flex min-h-11 w-full items-center justify-center rounded-xl text-sm font-medium transition-colors duration-200 ${READER_FOCUS_RING}`
+const btnBase = `inline-flex min-h-11 w-full items-center justify-center rounded-lg text-sm font-semibold transition-colors duration-200 ${READER_FOCUS_RING}`
 
 /** Global previous / continue control for the guided lesson reader. */
 export function LessonNavigation({
@@ -20,7 +20,7 @@ export function LessonNavigation({
   continueDisabled = false,
 }: LessonNavigationProps) {
   return (
-    <div className="mt-4 border-t border-zinc-200/90 bg-[#fbfbfa]/95 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-4 backdrop-blur-sm">
+    <div className="pt-5">
       <div className="w-full max-w-[720px]">
         {showPrevious ? (
           <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-[38fr_62fr]">
@@ -36,7 +36,7 @@ export function LessonNavigation({
               onClick={onContinue}
               disabled={continueDisabled}
               aria-disabled={continueDisabled}
-              className={`${btnBase} min-w-0 bg-blue-800 px-5 text-white hover:bg-blue-900 disabled:pointer-events-none disabled:opacity-50`}
+              className={`${btnBase} min-w-0 bg-pine-800 px-5 text-white hover:bg-pine-900 disabled:pointer-events-none disabled:opacity-50`}
             >
               {continueLabel}
             </button>
@@ -47,7 +47,7 @@ export function LessonNavigation({
             onClick={onContinue}
             disabled={continueDisabled}
             aria-disabled={continueDisabled}
-            className={`${btnBase} w-full bg-blue-800 px-5 text-white hover:bg-blue-900 disabled:pointer-events-none disabled:opacity-50`}
+            className={`${btnBase} w-full bg-pine-800 px-5 text-white hover:bg-pine-900 disabled:pointer-events-none disabled:opacity-50`}
           >
             {continueLabel}
           </button>

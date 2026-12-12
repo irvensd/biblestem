@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { PageIntro } from '@/components/site/PageIntro'
+import { AcademyBanner } from '@/components/explore/AcademyBanner'
 import { StudiesPreviewLibraryLink } from '@/components/studies/StudiesPreviewLibraryLink'
 import { StudiesPreviewTrackCard } from '@/components/studies/StudiesPreviewTrackCard'
 import { loadCatalog } from '@/lib/catalog/load-catalog'
@@ -28,19 +28,21 @@ export default async function StudiesPreviewPage() {
   }
 
   return (
-    <>
-      <section className="border-b border-zinc-200/80 bg-stone-50 pb-14 pt-16 md:pb-16 md:pt-20">
-        <div className="container-shell">
-          <PageIntro
-            eyebrow="Preview"
-            title="BibleStem Studies"
-            description="Explore the study tracks available on BibleStem. Create a free account to save progress, take quizzes, and continue lessons."
-          />
-          <StudiesPreviewLibraryLink />
+    <div className="academy bs-studies">
+      <AcademyBanner art="history">
+        <div className="bs-eyebrow">
+          <span />
+          Learning paths
         </div>
-      </section>
+        <h1>Bible studies</h1>
+        <p className="bs-lead">
+          Preview a study track. A free account lets you read lessons, take quizzes and return to
+          your last step.
+        </p>
+        <StudiesPreviewLibraryLink />
+      </AcademyBanner>
 
-      <div className="section-space container-shell">
+      <div className="bs-wrap bs-section">
         <div className="grid min-w-0 grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
           <StudiesPreviewTrackCard track={STUDY_TRACKS[0]} studyCount={trackCounts.foundations} />
           <StudiesPreviewTrackCard track={STUDY_TRACKS[1]} studyCount={trackCounts.hardQuestions} />
@@ -54,12 +56,12 @@ export default async function StudiesPreviewPage() {
           </p>
           <Link
             href="/sign-up"
-            className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-blue-800 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-900 sm:w-auto"
+            className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-pine-800 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-pine-900 sm:w-auto"
           >
             Get started free
           </Link>
         </div>
       </div>
-    </>
+    </div>
   )
 }

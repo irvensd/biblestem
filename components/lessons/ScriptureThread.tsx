@@ -50,7 +50,7 @@ function ReferenceRow({ item: r, index }: { item: ScriptureThreadReference; inde
             className={`flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2.5 text-sm font-medium text-zinc-900 marker:content-none ${READER_FOCUS_RING}`}
           >
             <span className="min-w-0 break-words">{r.reference}</span>
-            <span className="shrink-0 text-[11px] font-medium text-blue-800 group-open:hidden">Show verse</span>
+            <span className="shrink-0 text-[11px] font-medium text-pine-800 group-open:hidden">Show verse</span>
             <span className="hidden shrink-0 text-[11px] font-medium text-zinc-500 group-open:inline">Hide</span>
           </summary>
           <p className="border-t border-zinc-200/70 px-3 py-2.5 text-sm leading-relaxed break-words text-zinc-700">
@@ -141,7 +141,7 @@ export function ScriptureThread({
         {completionMode ? <CompletionPassageList list={list} /> : <ScriptureChainExplorer references={list} />}
 
         {takeaway?.trim() ? (
-          <p className="mt-4 border-l-2 border-blue-800/40 pl-3 text-sm leading-relaxed break-words text-zinc-700">
+          <p className="mt-4 border-l-2 border-pine-800/40 pl-3 text-sm leading-relaxed break-words text-zinc-700">
             {takeaway.trim()}
           </p>
         ) : null}
@@ -149,7 +149,7 @@ export function ScriptureThread({
         {relatedHref?.trim() ? (
           <Link
             href={relatedHref}
-            className="mt-4 inline-flex max-w-full text-sm font-medium break-words text-blue-800 hover:text-blue-900"
+            className="mt-4 inline-flex max-w-full text-sm font-medium break-words text-pine-800 hover:text-pine-900"
           >
             {relatedLabel?.trim() || 'Related study'} →
           </Link>

@@ -26,7 +26,7 @@ export function TodaysStudyCard({ active, allLessonsComplete }: TodaysStudyCardP
         id="dashboard-continue-studying"
         className="scroll-mt-24 rounded-xl border border-zinc-200/90 bg-white p-5 shadow-sm ring-1 ring-zinc-950/[0.04] md:p-6"
       >
-        <div className="mb-3 h-1 w-10 rounded-full bg-blue-800/50" aria-hidden />
+        <div className="mb-3 h-1 w-10 rounded-full bg-[#b38b4d]" aria-hidden />
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">Today&apos;s study</p>
         <h2 className="mt-2 text-xl font-semibold tracking-tight text-zinc-900">{title}</h2>
         <p className="mt-2 max-w-lg text-sm leading-relaxed text-zinc-600">{text}</p>
@@ -47,7 +47,7 @@ export function TodaysStudyCard({ active, allLessonsComplete }: TodaysStudyCardP
       id="dashboard-continue-studying"
       className="scroll-mt-24 rounded-xl border border-zinc-200/90 bg-white p-5 shadow-sm ring-1 ring-zinc-950/[0.04] md:p-6"
     >
-      <div className="mb-3 h-1 w-10 rounded-full bg-blue-800/50" aria-hidden />
+      <div className="mb-3 h-1 w-10 rounded-full bg-[#b38b4d]" aria-hidden />
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">Today&apos;s study</p>
       <p className="mt-2 text-sm font-medium text-zinc-500">{active.studyTitle}</p>
       <h2 className="mt-0.5 text-xl font-semibold tracking-tight text-zinc-900">{active.lessonTitle}</h2>
@@ -79,7 +79,7 @@ export function TodaysStudyCard({ active, allLessonsComplete }: TodaysStudyCardP
       <div className="mt-3">
         <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-100">
           <div
-            className="h-full rounded-full bg-blue-800/85 transition-[width] duration-300"
+            className="h-full rounded-full bg-[#236553] transition-[width] duration-300"
             style={{ width: `${Math.min(100, Math.max(0, active.progressPercent))}%` }}
           />
         </div>

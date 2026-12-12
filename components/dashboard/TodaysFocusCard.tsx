@@ -13,7 +13,7 @@ export function TodaysFocusCard({ focus }: TodaysFocusCardProps) {
       <p className="mt-2 text-sm leading-relaxed text-zinc-800">{focus.line}</p>
       <Link
         href={focus.lessonHref}
-        className="mt-5 inline-flex text-sm font-medium text-blue-800 hover:text-blue-900"
+        className="mt-5 inline-flex text-sm font-medium text-pine-800 hover:text-pine-900"
       >
         {focus.ctaLabel} →
       </Link>

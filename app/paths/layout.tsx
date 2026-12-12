@@ -10,5 +10,9 @@ export const metadata: Metadata = {
 
 /** Study tracks hub and guided paths — requires sign-in. */
 export default function PathsLayout({ children }: { children: ReactNode }) {
-  return <RequireAuth>{children}</RequireAuth>
+  return (
+    <RequireAuth>
+      <div className="academy bs-studies">{children}</div>
+    </RequireAuth>
+  )
 }

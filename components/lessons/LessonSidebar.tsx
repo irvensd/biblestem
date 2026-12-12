@@ -53,9 +53,9 @@ export function LessonSidebar({
   const mapLabel = deeperWorkflow ? DEEPER_SIDEBAR_MAP_LABEL : FOUNDATION_SIDEBAR_MAP_LABEL
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div>
-        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-400">This lesson</p>
+        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#88622b]">This lesson</p>
         <p className="mt-2 text-sm font-semibold leading-snug text-zinc-900">{lessonTitle}</p>
         <p className="mt-4 text-xs text-zinc-500">
           {lessonProgressLabel(currentIndex, total, deeperWorkflow, { pct })}
@@ -95,8 +95,8 @@ export function LessonSidebar({
       ) : null}
 
       <div>
-        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-400">{mapLabel}</p>
-        <ol className="mt-3 space-y-2">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#88622b]">{mapLabel}</p>
+        <ol className="mt-3 space-y-1">
           {steps.map((s, i) => {
             const label = stepLabel(s, i)
             const isCurrent = i === currentIndex
@@ -105,10 +105,10 @@ export function LessonSidebar({
               <span
                 className={`mt-0.5 flex shrink-0 items-center justify-center rounded-full border text-[9px] font-semibold leading-none ${
                   isCurrent
-                    ? 'h-[18px] min-w-[18px] border-blue-800 bg-blue-800 text-white'
+                    ? 'h-[18px] min-w-[18px] border-pine-800 bg-pine-800 text-white'
                     : isComplete
                       ? 'h-4 min-w-4 border-zinc-200/90 bg-zinc-50 text-zinc-500'
-                      : 'h-4 min-w-4 border-zinc-200 bg-white text-zinc-400'
+                      : 'h-4 min-w-4 border-zinc-200 bg-white text-[#88622b]'
                 }`}
                 aria-hidden
               >
@@ -131,7 +131,7 @@ export function LessonSidebar({
                     type="button"
                     onClick={() => onSelectStep(i)}
                     aria-current={isCurrent ? 'step' : undefined}
-                    className={`flex w-full gap-2 rounded-md px-1 py-0.5 text-left hover:bg-zinc-50 ${READER_FOCUS_RING}`}
+                    className={`flex w-full gap-2 items-center rounded-lg px-2 py-2 text-left hover:bg-zinc-50 ${READER_FOCUS_RING}`}
                   >
                     {marker}
                     {text}
@@ -150,19 +150,19 @@ export function LessonSidebar({
 
       <div className="space-y-1.5 text-[10px] leading-snug text-zinc-500">
         <p>
-          <span className="text-zinc-400">Estimated time:</span> {estimatedMinutes} min
+          <span className="text-[#88622b]">Estimated time:</span> {estimatedMinutes} min
         </p>
         <p className="line-clamp-2" title={studyTitle}>
-          <span className="text-zinc-400">Study:</span> {studyTitle}
+          <span className="text-[#88622b]">Study:</span> {studyTitle}
         </p>
         {wordInsightCount > 0 ? (
           <p>
-            <span className="text-zinc-400">Word insights:</span> {wordInsightCount}
+            <span className="text-[#88622b]">Word insights:</span> {wordInsightCount}
           </p>
         ) : null}
         {notesCount > 0 && notesStepIndex == null ? (
           <p>
-            <span className="text-zinc-400">Notes:</span> {notesCount}
+            <span className="text-[#88622b]">Notes:</span> {notesCount}
           </p>
         ) : null}
       </div>
@@ -174,10 +174,10 @@ export function LessonSidebar({
           disabled={!onGoToNextStep}
           className={`w-full cursor-pointer rounded-xl border border-zinc-200/80 bg-white px-3 py-3 text-left transition-colors duration-200 hover:border-zinc-300 hover:bg-zinc-50/80 disabled:cursor-default disabled:opacity-60 disabled:hover:border-zinc-200/80 disabled:hover:bg-white ${READER_FOCUS_RING}`}
         >
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-400">Next</p>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#88622b]">Next</p>
           <p className="mt-1.5 flex items-start justify-between gap-2 text-xs font-medium text-zinc-800">
             <span className="min-w-0 flex-1 leading-snug">{stepLabel(next, currentIndex + 1)}</span>
-            <span className="shrink-0 pt-0.5 text-[11px] font-medium text-zinc-400" aria-hidden>
+            <span className="shrink-0 pt-0.5 text-[11px] font-medium text-[#88622b]" aria-hidden>
               →
             </span>
           </p>

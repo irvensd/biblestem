@@ -52,7 +52,7 @@ export function LearningPathCard({ path, series, journey }: LearningPathCardProp
         ) : (
           <Link
             href={href}
-            className="inline-block text-sm font-medium text-blue-800 transition-colors hover:text-blue-900"
+            className="inline-block text-sm font-medium text-pine-800 transition-colors hover:text-pine-900"
           >
             View path
           </Link>

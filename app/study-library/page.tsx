@@ -1,6 +1,6 @@
 import { StudyLibraryClient } from '@/app/study-library/StudyLibraryClient'
 import { CatalogSourceNotice } from '@/components/site/CatalogSourceNotice'
-import { PageIntro } from '@/components/site/PageIntro'
+import { AcademyBanner } from '@/components/explore/AcademyBanner'
 import { loadCatalog, shouldShowCatalogFallbackNotice } from '@/lib/catalog/load-catalog'
 
 type StudyLibraryPageProps = {
@@ -11,25 +11,24 @@ export default async function StudyLibraryPage(_props: StudyLibraryPageProps) {
   const catalog = await loadCatalog()
   const showCatalogFallback = shouldShowCatalogFallbackNotice(catalog)
   return (
-    <>
-      <section className="border-b border-zinc-200/80 bg-stone-50 pb-14 pt-16 md:pb-16 md:pt-20">
-        <div className="container-shell">
-          <PageIntro
-            eyebrow="Library"
-            title="Study Library"
-            description="Browse BibleStem studies by track, search by topic, or continue through a guided path."
-          />
-          {showCatalogFallback ? (
-            <div className="mt-4 max-w-xl">
-              <CatalogSourceNotice source={catalog.source} />
-            </div>
-          ) : null}
+    <div className="academy bs-studies">
+      <AcademyBanner art="history">
+        <div className="bs-eyebrow">
+          <span />
+          Your studies
         </div>
-      </section>
+        <h1>Study Library</h1>
+        <p className="bs-lead">Browse by track, search by topic or continue along a guided path.</p>
+        {showCatalogFallback ? (
+          <div className="mt-4 max-w-xl">
+            <CatalogSourceNotice source={catalog.source} />
+          </div>
+        ) : null}
+      </AcademyBanner>
 
-      <div className="container-shell">
+      <div className="bs-wrap">
         <StudyLibraryClient paths={catalog.paths} allSeries={catalog.allSeries} />
       </div>
-    </>
+    </div>
   )
 }

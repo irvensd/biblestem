@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { StudyCard } from '@/components/study/StudyCard'
-import { PageIntro } from '@/components/site/PageIntro'
+import { AcademyBanner } from '@/components/explore/AcademyBanner'
 import { PageHeader } from '@/components/site/PageHeader'
 import {
   getSeriesForPathSlugFromCatalog,
@@ -28,26 +28,25 @@ export async function PathDetailView({ pathSlug, displayTitle }: PathDetailViewP
 
   return (
     <>
-      <section className="border-b border-zinc-200/80 bg-stone-50 pb-14 pt-16 md:pb-16 md:pt-20">
-        <div className="container-shell">
-          <PageHeader
-            items={[
-              { label: 'Home', href: '/' },
-              { label: 'Paths', href: '/paths' },
-              { label: title },
-            ]}
-          />
-          <PageIntro className="max-w-3xl" eyebrow="Path" title={title} description={path.description} showRule />
-          {shouldShowCatalogFallbackNotice(catalog) ? (
-            <div className="mt-4 max-w-xl">
-              <CatalogSourceNotice source={catalog.source} />
-            </div>
-          ) : null}
-        </div>
-      </section>
+      <AcademyBanner art="maps">
+        <PageHeader
+          items={[
+            { label: 'Home', href: '/' },
+            { label: 'Paths', href: '/paths' },
+            { label: title },
+          ]}
+        />
+        <h1>{title}</h1>
+        <p className="bs-lead">{path.description}</p>
+        {shouldShowCatalogFallbackNotice(catalog) ? (
+          <div className="mt-4 max-w-xl">
+            <CatalogSourceNotice source={catalog.source} />
+          </div>
+        ) : null}
+      </AcademyBanner>
 
       <div className="section-space">
-        <div className="container-shell">
+        <div className="bs-wrap">
           {seriesList.length === 0 ? (
             <div className="mx-auto max-w-md rounded-xl border border-zinc-200/90 bg-stone-50/40 px-6 py-10 text-center">
               <p className="text-sm font-medium text-zinc-900">No studies available yet</p>
@@ -56,7 +55,7 @@ export async function PathDetailView({ pathSlug, displayTitle }: PathDetailViewP
               </p>
               <Link
                 href="/study-library"
-                className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-blue-800 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-900"
+                className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-pine-800 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-pine-900"
               >
                 Browse Study Library
               </Link>

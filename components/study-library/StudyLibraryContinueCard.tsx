@@ -48,7 +48,7 @@ export function StudyLibraryContinueCard({ allSeries, paths }: StudyLibraryConti
         </Button>
       </div>
       <p className="mt-3 text-center text-xs text-zinc-500">
-        <Link className="font-medium text-blue-800 hover:text-blue-900" href="/dashboard">
+        <Link className="font-medium text-pine-800 hover:text-pine-900" href="/dashboard">
           Open dashboard
         </Link>
       </p>

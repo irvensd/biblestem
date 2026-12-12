@@ -57,7 +57,7 @@ export function ConfirmDialog({
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
       <button
         type="button"
-        className="absolute inset-0 bg-zinc-900/45"
+        className="absolute inset-0 bg-pine-950/50"
         aria-label="Close dialog"
         disabled={pending}
         onClick={onCancel}
@@ -67,9 +67,9 @@ export function ConfirmDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
-        className="relative w-full max-w-md rounded-2xl border border-zinc-200/90 bg-white p-6 shadow-xl"
+        className="relative w-full max-w-md rounded-2xl border border-pine-100 bg-[#fcfbf7] p-6 shadow-xl"
       >
-        <h2 id={titleId} className="text-lg font-semibold tracking-tight text-zinc-900">
+        <h2 id={titleId} className="font-[family-name:var(--display)] text-2xl font-medium tracking-tight text-pine-950">
           {title}
         </h2>
         <p id={descriptionId} className="mt-2 text-sm leading-relaxed text-zinc-600">
